@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - ".github/workflows/upgrade-product-pages.yml"
+      - "p/*.html"
+      - "products.json"
+      - "product.html"
 
 permissions:
   contents: write
