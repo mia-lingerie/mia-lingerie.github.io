@@ -1,113 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mia Lingerie · Product Manager</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>MIA LINGERIE · Admin Access Required</title>
 <style>
-:root{--ink:#211d19;--gold:#b69b72;--paper:#f7f4ef;--line:#e6dfd5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Arial,sans-serif}header{background:#201d19;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header h1{font:26px Georgia;margin:0}header small{color:#d4bd99;letter-spacing:2px}.wrap{max-width:1300px;margin:28px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);padding:20px;margin-bottom:18px;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#faf8f4;padding:15px;border:1px solid var(--line)}.stat b{display:block;font:24px Georgia;margin-top:8px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.btn{border:0;background:var(--gold);padding:11px 15px;cursor:pointer;color:#201d19;font-weight:bold;border-radius:3px}.btn.dark{background:#201d19;color:white}.btn.light{background:#eee9e1}.btn.danger{background:#f4e2df;color:#8b2e20}input,select{padding:10px;border:1px solid #d9d2c8;width:100%;min-width:0}label{font-size:12px;color:#746b60;display:block;margin-bottom:5px}.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.fields .wide{grid-column:span 2}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:#f8f5f0;color:#71675b}td small{color:#857d72}.notice{background:#fbf7ed;border-left:3px solid var(--gold);padding:12px;line-height:1.6}.price{font-weight:bold;color:#67502f}.muted{color:#82796e;font-size:12px}.hidden{display:none}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:repeat(2,1fr)}.fields .wide{grid-column:span 2}}@media(max-width:480px){.fields{grid-template-columns:1fr}.fields .wide{grid-column:span 1}}
-</style></head><body>
-<header><div><h1>MIA LINGERIE</h1><small>WHOLESALE · PRODUCT MANAGER</small></div><div class="toolbar"><button class="btn light" id="loadBtn">Load products.json</button><button class="btn" id="exportBtn">Export products.json</button><button class="btn dark" id="csvBtn">Export CSV</button></div></header>
-<div class="wrap">
-<div class="panel"><div class="stats"><div class="stat">Products loaded<b id="count">0</b></div><div class="stat">Image paths assigned<b id="images">0</b></div><div class="stat">Retail multiplier<b>2.5×</b></div><div class="stat">Display currency<b>USD</b></div></div></div>
-<div class="panel"><h2 style="font:24px Georgia;margin-top:0">Product pricing rule</h2><div class="notice">Retail price is calculated automatically: <b>first wholesale tier (CNY) × exchange rate × 2.5</b>. Wholesale tiers remain visible in USD. Confirm exchange rates and supplier prices before publishing.</div></div>
-<div class="panel"><div class="toolbar" style="justify-content:space-between"><h2 style="font:24px Georgia;margin:0">Product list</h2><div class="toolbar"><input id="search" placeholder="Search SKU / collection" style="width:210px"><button class="btn" id="addBtn">＋ Add product</button></div></div><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Collection</th><th>Wholesale tiers (USD)</th><th>Retail USD</th><th>Image</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div>
-<div class="panel" id="editor"><h2 style="font:24px Georgia;margin-top:0" id="formTitle">Add / edit product</h2>
-<div class="fields">
-<div><label>SKU / Product code</label><input id="sku"></div><div><label>Collection</label><select id="collection"><option>Best Sellers</option><option>New Arrivals 2026</option><option>Collection 2025</option><option>Collection 2024</option><option>Collection 2023</option><option>Bodysuits</option><option>Panties</option></select></div><div><label>Unit</label><select id="unit"><option>set</option><option>pc</option><option>piece</option><option>3-piece set</option></select></div><div><label>Product type / parameters</label><input id="productType" placeholder="SET / PIECE"></div><div class="wide"><label>Main image path in GitHub</label><input id="image" placeholder="images/01_HOT_SELLERS/sku_01.jpg"></div><div class="wide"><label>Gallery image paths (comma separated)</label><input id="gallery" placeholder="images/folder/SKU_01.jpg, images/folder/SKU_02.jpg"></div>
-<div class="wide"><label>Product name (English)</label><input id="nameEn"></div><div class="wide"><label>Product name (Bahasa Melayu)</label><input id="nameMs"></div>
-<div><label>Colours (comma separated)</label><input id="colors" placeholder="Black, Beige"></div><div><label>Sizes (comma separated)</label><input id="sizes" placeholder="S, M, L, XL"></div><div class="wide"><label>Packing notes / product parameters</label><input id="packingNotes" placeholder="e.g. 3 sets per pack"></div>
-<div><label>Tier 1 label</label><input id="l1" placeholder="Up to 60"></div><div><label>Tier 1 price (CNY)</label><input id="p1" type="number" step="0.01"></div><div><label>Tier 2 label</label><input id="l2" placeholder="Over 120"></div><div><label>Tier 2 price (CNY)</label><input id="p2" type="number" step="0.01"></div><div><label>Tier 3 label</label><input id="l3" placeholder="Over 300"></div><div><label>Tier 3 price (CNY)</label><input id="p3" type="number" step="0.01"></div><div><label>CNY → USD rate</label><input id="rate" type="number" step="0.00001"></div>
-<div><label>Calculated retail price (USD)</label><input id="retail" disabled></div><div><label>Visibility</label><select id="status"><option value="draft">Draft / Hidden</option><option value="published">Published</option></select></div>
-</div><div class="toolbar"><button class="btn" id="saveBtn">Save product</button><button class="btn light" id="clearBtn">Clear form</button><span class="muted" id="feedback"></span></div></div>
-<div class="panel"><h3 style="font:20px Georgia">Backup & publishing steps</h3><ol style="line-height:1.8"><li>Export <b>products.json</b> after editing.</li><li>Keep a local backup copy before replacing the repository file.</li><li>In GitHub, open the repository → products.json → Edit → replace its contents with the exported JSON → Commit changes.</li><li>Only upload images to their matching image folders; enter each exact image path in the product form.</li></ol><p class="muted">This static manager saves drafts in this browser only. It does not directly write to GitHub and has no login protection. Do not enter passwords, payment credentials or customer private data here.</p></div>
-</div>
-<input type="file" id="fileInput" accept=".json,application/json" class="hidden">
-<script>
-const DEFAULT_RATE=0.14996776;let db=null,editing=null,imageIndex={};
-const $=id=>document.getElementById(id);
-function money(n){return '$'+Number(n||0).toFixed(2)}
-function recalc(){const first=Number($('p1').value||0),r=Number($('rate').value||DEFAULT_RATE);$('retail').value=first>0?money(first*r*2.5):''}
-['p1','rate'].forEach(id=>$(id).addEventListener('input',recalc));
-function normalize(){if(!db)db={schemaVersion:1,store:'Mia Lingerie Wholesale',sourcePriceCurrency:'CNY',displayCurrency:'USD',exchangeRate:{rate:DEFAULT_RATE,from:'CNY',to:'USD'},retailPricing:{markupMultiplier:2.5},products:[]};db.products=db.products||[];db.exchangeRate=db.exchangeRate||{rate:DEFAULT_RATE};db.retailPricing={method:'first-wholesale-tier-multiplier',markupMultiplier:2.5};}
-function tierUsd(p){return (Number(p)*Number(db.exchangeRate.rate||DEFAULT_RATE)).toFixed(2)}
-function render(){normalize();const q=$('search').value.toLowerCase();const list=db.products.filter(p=>(p.sku+' '+p.collection).toLowerCase().includes(q));$('count').textContent=db.products.length;$('images').textContent=db.products.filter(p=>p.image||imageIndex[p.id]?.images?.length).length;$('rows').innerHTML=list.map(p=>{const t=p.wholesaleTiersCNY||[];return '<tr><td><b>'+esc(p.sku)+'</b><br><small>'+esc(p.name?.en||'')+'</small></td><td>'+esc(p.collection||'')+'</td><td>'+t.map(x=>money(Number(x.priceCNY)*db.exchangeRate.rate)).join('<br>')+'</td><td class="price">'+money(p.retailPriceUSD||Number(t[0]?.priceCNY||0)*db.exchangeRate.rate*2.5)+'</td><td><small>'+((p.image||imageIndex[p.id]?.images?.[0])?esc(p.image||imageIndex[p.id].images[0]):'Not mapped')+'</small></td><td><button class="btn light" data-edit="'+esc(p.id||p.sku)+'" type="button">Edit</button> <button class="btn danger" data-delete="'+esc(p.id||p.sku)+'" type="button">Delete</button></td></tr>'}).join('');localStorage.setItem('miaCatalogDraft',JSON.stringify(db))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function clearForm(){editing=null;['sku','image','gallery','productType','packingNotes','nameEn','nameMs','colors','sizes','l1','l2','l3','p1','p2','p3'].forEach(id=>$(id).value='');$('rate').value=db.exchangeRate.rate||DEFAULT_RATE;$('formTitle').textContent='Add / edit product';$('feedback').textContent='';recalc()}
-
-function editProduct(id) {
-  const p = db.products.find(x =>
-    String(x.sku) === String(id) ||
-    String(x.id) === String(id)
-  );
-
-  if (!p) {
-    alert('Product not found: ' + id);
-    return;
-  }
-
-  editing = p.id || p.sku;
-
-  $('sku').value = p.sku || '';
-  $('collection').value = p.collection || 'Best Sellers';
-  $('unit').value = p.unit || 'set';
-  $('image').value = p.image || (imageIndex[p.id]?.images?.[0] || '');
-  $('gallery').value = (p.gallery || imageIndex[p.id]?.images || []).join(', ');
-  $('productType').value = p.productType || '';
-  $('packingNotes').value = (p.packingNotes || []).join(', ');
-  $('nameEn').value = p.name?.en || '';
-  $('nameMs').value = p.name?.ms || '';
-  $('colors').value = (p.colors || []).join(', ');
-  $('sizes').value = (p.sizes || []).join(', ');
-  $('l1').value = p.wholesaleTiersCNY?.[0]?.label || 'Up to 60';
-  $('l2').value = p.wholesaleTiersCNY?.[1]?.label || 'Over 120';
-  $('l3').value = p.wholesaleTiersCNY?.[2]?.label || 'Over 300';
-  $('p1').value = p.wholesaleTiersCNY?.[0]?.priceCNY ?? '';
-  $('p2').value = p.wholesaleTiersCNY?.[1]?.priceCNY ?? '';
-  $('p3').value = p.wholesaleTiersCNY?.[2]?.priceCNY ?? '';
-  $('rate').value = db.exchangeRate.rate || DEFAULT_RATE;
-  $('status').value = p.status || 'draft';
-
-  $('formTitle').textContent = 'Edit ' + p.sku;
-
-  recalc();
-  $('editor').scrollIntoView({ behavior: 'smooth' });
-}
-
-window.editProduct = editProduct;
-$('rows').addEventListener('click', function(e) {
-  const editButton = e.target.closest('[data-edit]');
-  if (editButton) {
-    editProduct(editButton.getAttribute('data-edit'));
-    return;
-  }
-  const deleteButton = e.target.closest('[data-delete]');
-  if (deleteButton) {
-    window.deleteProduct(deleteButton.getAttribute('data-delete'));
-  }
-});
-
-window.deleteProduct=id=>{const p=db.products.find(x=>String(x.id||x.sku)===String(id)||String(x.sku)===String(id));if(p&&confirm('Delete '+p.sku+' from this browser draft?')){db.products=db.products.filter(x=>String(x.id||x.sku)!==String(id));render()}}
-$('saveBtn').onclick=()=>{
- const sku=$('sku').value.trim().toUpperCase();if(!sku){alert('Enter a SKU.');return}
- const labels=[$('l1').value.trim()||'Up to 60',$('l2').value.trim()||'Over 120',$('l3').value.trim()||'Over 300'];
- const values=[$('p1').value,$('p2').value,$('p3').value];
- const tiers=values.map((v,i)=>({label:labels[i],priceCNY:Number(v),raw:v})).filter(x=>x.raw!=='').map(({raw,...x})=>x);
- if(!tiers.length){alert('Enter at least one wholesale price.');return}
- const rate=Number($('rate').value||DEFAULT_RATE);db.exchangeRate.rate=rate;
- const existing=editing?db.products.find(x=>(x.id||x.sku)===editing):db.products.find(x=>x.sku===sku);
- const oldId=existing?.id||editing||sku;
- const galleryInput=$('gallery').value.split(',').map(x=>x.trim()).filter(Boolean);
- const mapped=imageIndex[oldId]?.images||[];
- const gallery=[...new Set(galleryInput.length?galleryInput:(existing?.gallery?.length?existing.gallery:mapped))];
- const mainImage=$('image').value.trim()||(existing?.image||gallery[0]||null);
- const p={...(existing||{}),id:oldId,sku,name:{...(existing?.name||{}),en:$('nameEn').value.trim()||sku,ms:$('nameMs').value.trim()||sku},collection:$('collection').value,productType:$('productType').value.trim()||(existing?.productType||''),unit:$('unit').value,colors:$('colors').value.split(',').map(x=>x.trim()).filter(Boolean),sizes:$('sizes').value.split(',').map(x=>x.trim()).filter(Boolean),packingNotes:$('packingNotes').value.split(',').map(x=>x.trim()).filter(Boolean),wholesaleTiersCNY:tiers,wholesaleTiersUSD:tiers.map(x=>({label:x.label,priceUSD:Number((x.priceCNY*rate).toFixed(2)),unit:$('unit').value})),retailPriceUSD:Number((tiers[0].priceCNY*rate*2.5).toFixed(2)),image:mainImage,gallery,imageStatus:mainImage?'mapped':'needs-image-mapping',status:$('status').value,availability:existing?.availability||'confirm-with-supplier'};
- if(existing){const i=db.products.indexOf(existing);db.products[i]=p;}else db.products.push(p);
- db.products.sort((a,b)=>String(a.sku).localeCompare(String(b.sku)));
- render();$('feedback').textContent='Saved to this browser draft. Export JSON to back it up.';clearForm();
-};
-$('addBtn').onclick=clearForm;$('clearBtn').onclick=clearForm;$('search').oninput=render;
-$('exportBtn').onclick=()=>download('products.json',JSON.stringify(db,null,2),'application/json');
-$('csvBtn').onclick=()=>{const cols=['sku','collection','unit','name_en','name_ms','colors','sizes','tier1_cny','tier2_cny','tier3_cny','retail_usd','image','status'];const rows=[cols.join(','),...db.products.map(p=>[p.sku,p.collection,p.unit,p.name?.en,p.name?.ms,(p.colors||[]).join('|'),(p.sizes||[]).join('|'),...(p.wholesaleTiersCNY||[]).map(x=>x.priceCNY),p.retailPriceUSD,p.image,p.status].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','))];download('mia-products.csv',rows.join('\n'),'text/csv')};
-function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-$('loadBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{try{db=JSON.parse(await e.target.files[0].text());normalize();render();$('feedback').textContent='Loaded JSON file.'}catch(err){alert('Could not read JSON file.')}}; 
-async function autoMapImages(){try{const res=await fetch('./image-index.json',{cache:'no-store'});if(!res.ok)return;const idx=await res.json();imageIndex=idx.products||{};}catch(e){imageIndex={};}}
-
-(async()=>{try{const res=await fetch('./products.json?updated=20261205',{cache:'no-store'});if(res.ok)db=await res.json();else{const saved=localStorage.getItem('miaCatalogDraft');if(saved)db=JSON.parse(saved)}}catch(e){const saved=localStorage.getItem('miaCatalogDraft');if(saved)try{db=JSON.parse(saved)}catch(_){}}normalize();await autoMapImages();render();clearForm()})();
-</script></body></html>
+:root{--ink:#211d19;--gold:#b69b72;--paper:#f7f4ef;--line:#e6dfd5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:22px}
+main{max-width:620px;background:#fff;border:1px solid var(--line);padding:42px 34px;border-radius:8px;text-align:center;box-shadow:0 12px 36px #211d190d}
+h1{font:28px Georgia;margin:0 0 8px;letter-spacing:1px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
+p{line-height:1.8;color:#746b60}.lock{font-size:38px;margin:24px 0 8px}.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;margin-top:15px;font-size:12px;letter-spacing:1px}
+strong{color:#8b4e3e}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">MIA LINGERIE · PRIVATE ADMINISTRATION</div>
+<div class="lock">🔒</div>
+<h1>Product Manager</h1>
+<p><strong>Admin access is currently disabled.</strong></p>
+<p>The product editing interface has been taken offline while secure administrator authentication is being implemented. Public visitors cannot use this page to edit product prices or catalogue data.</p>
+<a class="btn" href="index.html">BACK TO STORE</a>
+</main>
+</body>
+</html>
