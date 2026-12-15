@@ -9,6 +9,7 @@ on:
       - "product.html"
       - "scripts/upgrade-product-pages.js"
       - "assets/cart.js"
+      - "assets/member-nav.js"
 
 permissions:
   contents: write
