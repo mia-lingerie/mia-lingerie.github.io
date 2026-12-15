@@ -111,9 +111,16 @@ for (const name of fs.readdirSync(dir)) {
   if (!name.endsWith(".html")) continue;
   const file = path.join(dir, name);
   let html = fs.readFileSync(file, "utf8");
-  if (html.includes(marker)) { skipped++; continue; }
-  if (!/<\/body>/i.test(html) || !/id=["']inquiry["']/.test(html)) { skipped++; continue; }
-  html = html.replace(/<\/body>/i, injected + "\n<script src=\"../assets/cart.js\"></script>\n</body>");
+  if (html.includes(marker)) {
+    if (!html.includes("../assets/member-nav.js") && html.includes("../assets/cart.js")) {
+      html = html.replace('<script src="../assets/cart.js"></script>', '<script src="../assets/member-nav.js"></script>\\n<script src="../assets/cart.js"></script>');
+      fs.writeFileSync(file, html, "utf8");
+      changed++;
+    } else skipped++;
+    continue;
+  }
+  if (!/<\\/body>/i.test(html) || !/id=["']inquiry["']/.test(html)) { skipped++; continue; }
+  html = html.replace(/<\\/body>/i, injected + "\\n<script src=\\"../assets/member-nav.js\\"></script>\\n<script src=\\"../assets/cart.js\\"></script>\\n</body>");
   fs.writeFileSync(file, html, "utf8");
   changed++;
 }
