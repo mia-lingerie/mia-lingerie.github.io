@@ -38,6 +38,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No product pages needed changes."
           else
-            git commit -m "Upgrade product colour, size and quantity selectors"
+            git commit -m "Upgrade product cart controls"
+            git pull --rebase origin main
             git push
           fi
