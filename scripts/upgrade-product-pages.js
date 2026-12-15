@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const dir = path.join(process.cwd(), "p");
-const marker = "data-mia-cart-v1";
+const marker = "data-mia-options-v2";
 const injected = String.raw`<style>
 .mia-option-group{margin:10px 0 18px}
 .mia-option-group .choice{cursor:pointer;min-width:42px;min-height:38px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);margin:0 7px 7px 0;transition:all .15s}
