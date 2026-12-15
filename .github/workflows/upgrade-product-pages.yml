@@ -7,6 +7,8 @@ on:
       - "p/*.html"
       - "products.json"
       - "product.html"
+      - "scripts/upgrade-product-pages.js"
+      - "assets/cart.js"
 
 permissions:
   contents: write
