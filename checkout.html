@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | MIA LINGERIE</title>
+<style>
+:root{--ink:#211d19;--gold:#b69b72;--paper:#f7f4ef;--line:#e6dfd5;--muted:#82796e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px Arial,sans-serif;background:#fff}a{color:inherit;text-decoration:none}
+header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.logo{font:24px Georgia,serif;letter-spacing:2px}.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold);margin-top:5px}
+main{max-width:1050px;margin:40px auto;padding:0 20px}h1{font:36px Georgia,serif;margin:0 0 8px}.intro{color:var(--muted);line-height:1.7}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;margin-top:28px}.panel{border:1px solid var(--line);padding:24px;background:#fff}.panel h2{font:22px Georgia,serif;margin:0 0 20px}
+label{display:block;font-size:11px;letter-spacing:.5px;margin:14px 0;color:#61584e}input,textarea{display:block;width:100%;padding:12px;border:1px solid var(--line);margin-top:7px;font:14px Arial;background:#fff}textarea{min-height:90px;resize:vertical}
+.order-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.6}.total{display:flex;justify-content:space-between;font-weight:bold;font-size:17px;padding-top:18px}
+.note{background:var(--paper);padding:14px;font-size:12px;line-height:1.7;color:#655d53;margin-top:18px}.pay{width:100%;padding:15px;border:0;background:#211d19;color:#fff;font-weight:bold;letter-spacing:1px;margin-top:18px;cursor:not-allowed;opacity:.65}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:35px}@media(max-width:700px){.layout{grid-template-columns:1fr}main{margin:25px auto}.panel{padding:18px}}
+</style></head><body>
+<header><a class="logo" href="index.html">MIA LINGERIE<small>WHOLESALE · PRODUCT CATALOGUE</small></a><a href="index.html">CONTINUE SHOPPING</a></header>
+<main><h1>Checkout</h1><p class="intro">Review your order and provide your contact and delivery details. Our team will confirm shipping and final wholesale pricing.</p>
+<div class="layout"><section class="panel"><h2>Customer details</h2><form id="checkoutForm">
+<label>Full name<input name="name" autocomplete="name" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Country / Region<input name="country" autocomplete="country-name" required></label><label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label><label>Delivery address<textarea name="address" autocomplete="street-address" required></textarea></label><label>Order notes<textarea name="notes" placeholder="Preferred shipping method, special requests, etc."></textarea></label>
+<button class="pay" type="button" disabled>PAYPAL PAYMENT — COMING SOON</button><p class="note" id="checkoutNotice">PayPal has not yet been connected. No payment will be taken and this form does not submit an order. Your cart remains saved in this browser.</p>
+</form></section><aside class="panel"><h2>Order summary</h2><div id="checkoutItems"></div><div class="total"><span>Estimated subtotal</span><span id="checkoutTotal">$0.00</span></div><p class="note">Shipping and any applicable taxes are not included. Final amount and availability must be confirmed before payment.</p></aside></div></main>
+<footer>MIA LINGERIE · Secure online payment integration will be added after PayPal setup.</footer>
+<script>
+(function(){var key="mia_lingerie_cart_v1";function money(n){return "$"+(Number(n)||0).toFixed(2)}var items=[];try{items=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}var target=document.getElementById("checkoutItems");if(!items.length){target.innerHTML='<p class="intro">Your shopping bag is empty. <a href="index.html"><u>Browse products</u></a>.</p>'}else{target.innerHTML=items.map(function(x){return '<div class="order-line"><span><b>'+String(x.name).replace(/[&<>]/g,"")+'</b><br>SKU: '+String(x.sku).replace(/[&<>]/g,"")+' · '+(x.options||[]).join(" · ")+'<br>Qty: '+x.qty+'</span><b>'+money((Number(x.price)||0)*(Number(x.qty)||0))+'</b></div>'}).join("")}document.getElementById("checkoutTotal").textContent=money(items.reduce(function(s,x){return s+(Number(x.price)||0)*(Number(x.qty)||0)},0))})();
+</script></body></html>
