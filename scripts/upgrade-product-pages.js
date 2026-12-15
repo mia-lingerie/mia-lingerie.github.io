@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const dir = path.join(process.cwd(), "p");
-const marker = "data-mia-options-v2";
+const marker = "data-mia-cart-v1";
 const injected = String.raw`<style>
 .mia-option-group{margin:10px 0 18px}
 .mia-option-group .choice{cursor:pointer;min-width:42px;min-height:38px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);margin:0 7px 7px 0;transition:all .15s}
@@ -50,6 +50,12 @@ const injected = String.raw`<style>
     });
     groups.push({type:type,element:group,choices:choices});
   });
+
+  var addButton=document.createElement("button");
+  addButton.type="button";
+  addButton.id="miaAddToCart";
+  addButton.textContent="ADD TO CART";
+  inquiry.parentNode.insertBefore(addButton,inquiry);
 
   var row=document.createElement("div");
   row.className="mia-quantity";
@@ -107,7 +113,7 @@ for (const name of fs.readdirSync(dir)) {
   let html = fs.readFileSync(file, "utf8");
   if (html.includes(marker)) { skipped++; continue; }
   if (!/<\/body>/i.test(html) || !/id=["']inquiry["']/.test(html)) { skipped++; continue; }
-  html = html.replace(/<\/body>/i, injected + "\n</body>");
+  html = html.replace(/<\/body>/i, injected + "\n<script src=\"../assets/cart.js\"></script>\n</body>");
   fs.writeFileSync(file, html, "utf8");
   changed++;
 }
