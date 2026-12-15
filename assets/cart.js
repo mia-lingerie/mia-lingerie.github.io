@@ -6,7 +6,7 @@ function save(items){localStorage.setItem(KEY,JSON.stringify(items));render()}
 function money(n){return "$"+(Number(n)||0).toFixed(2)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function count(items){return items.reduce(function(n,x){return n+(Number(x.qty)||0)},0)}
-var css="#miaCartFab{position:fixed;right:20px;bottom:22px;z-index:9998;border:0;border-radius:999px;background:#211d19;color:#e8d6b7;padding:14px 18px;box-shadow:0 5px 24px #0003;cursor:pointer;font:600 12px Arial;letter-spacing:1px}"+
+var css="#miaCartFab{position:fixed;right:20px;bottom:92px;z-index:9998;border:0;border-radius:999px;background:#211d19;color:#e8d6b7;padding:14px 18px;box-shadow:0 5px 24px #0003;cursor:pointer;font:600 12px Arial;letter-spacing:1px}"+
 "#miaCartFab span{display:inline-flex;min-width:21px;height:21px;border-radius:50%;align-items:center;justify-content:center;background:#b69b72;color:#211d19;margin-left:8px}"+
 "#miaCartShade{display:none;position:fixed;inset:0;background:#0007;z-index:9999;align-items:stretch;justify-content:flex-end}#miaCartShade.open{display:flex}"+
 "#miaCartPanel{background:#fff;width:min(440px,100%);height:100%;display:flex;flex-direction:column;color:#211d19;font:14px Arial,sans-serif;box-shadow:-8px 0 30px #0002}"+
@@ -14,7 +14,7 @@ var css="#miaCartFab{position:fixed;right:20px;bottom:22px;z-index:9998;border:0
 "#miaCartItems{padding:14px 18px;overflow:auto;flex:1}.mia-cart-row{display:grid;grid-template-columns:76px 1fr;gap:13px;padding:14px 0;border-bottom:1px solid #e8e0d6}.mia-cart-row img{width:76px;height:88px;object-fit:contain;background:#f8f5f0}"+
 ".mia-cart-name{font:16px Georgia,serif;margin-bottom:5px}.mia-cart-meta{font-size:11px;color:#766e65;line-height:1.7}.mia-cart-controls{display:flex;align-items:center;gap:8px;margin-top:9px}.mia-cart-controls button{border:1px solid #ddd4c8;background:#fff;padding:4px 9px;cursor:pointer}.mia-cart-remove{margin-left:auto;color:#8a6d3b}"+
 ".mia-cart-foot{border-top:1px solid #e8e0d6;padding:18px}.mia-cart-total{display:flex;justify-content:space-between;font-weight:bold;font-size:16px;margin-bottom:12px}.mia-cart-checkout{display:block;width:100%;padding:15px;background:#b69b72;color:#211d19;text-align:center;font-size:11px;font-weight:bold;letter-spacing:1px;text-decoration:none}.mia-cart-empty{text-align:center;color:#82796e;padding:55px 15px;line-height:1.8}"+
-"#miaAddToCart{display:block;width:100%;padding:15px;background:#b69b72;color:#211d19;border:0;margin-top:12px;font-weight:bold;letter-spacing:1px;cursor:pointer}@media(max-width:600px){#miaCartFab{right:12px;bottom:14px}.mia-cart-head{padding:16px}}";
+"#miaAddToCart{display:block;width:100%;padding:15px;background:#b69b72;color:#211d19;border:0;margin-top:12px;font-weight:bold;letter-spacing:1px;cursor:pointer}@media(max-width:600px){#miaCartFab{right:12px;bottom:84px}.mia-cart-head{padding:16px}}";
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 var fab=document.createElement("button");fab.id="miaCartFab";fab.type="button";fab.innerHTML='SHOPPING BAG <span id="miaCartCount">0</span>';document.body.appendChild(fab);
 var checkoutPath=location.pathname.indexOf("/p/")===0?"../checkout.html":"checkout.html";
@@ -31,6 +31,8 @@ function open(){shade.classList.add("open")}function close(){shade.classList.rem
 fab.addEventListener("click",open);document.getElementById("miaCartClose").addEventListener("click",close);
 shade.addEventListener("click",function(e){if(e.target===shade)close();var i,a;if(e.target.hasAttribute("data-cart-inc")){i=+e.target.getAttribute("data-cart-inc");a=read();a[i].qty++;save(a)}if(e.target.hasAttribute("data-cart-dec")){i=+e.target.getAttribute("data-cart-dec");a=read();a[i].qty=Math.max(1,a[i].qty-1);save(a)}if(e.target.hasAttribute("data-cart-del")){i=+e.target.getAttribute("data-cart-del");a=read();a.splice(i,1);save(a)}});
 var add=document.getElementById("miaAddToCart");
+var quantityRow=document.querySelector(".mia-quantity");
+if(add&&quantityRow&&add.parentNode) add.parentNode.insertBefore(quantityRow,add);
 if(add)add.addEventListener("click",function(){
 var info=document.querySelector(".info")||document,groups=Array.from(info.querySelectorAll(".mia-option-group")),options=[];
 for(var i=0;i<groups.length;i++){var active=groups[i].querySelector(".choice.active");if(!active){alert("Please select "+(groups[i].getAttribute("data-mia-option")||"an option").toLowerCase()+".");return}options.push((groups[i].getAttribute("data-mia-option")||"Option")+": "+active.textContent.trim())}
