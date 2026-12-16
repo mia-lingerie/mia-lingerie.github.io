@@ -1,1 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Favourites & Recently Viewed | MIA LINGERIE</title><style>:root{--ink:#211d19;--gold:#b69b72;--line:#e6dfd5;--muted:#82796e}*{box-sizing:border-box}body{margin:0;font:14px Arial;color:var(--ink)}.brand{padding:22px 5%;font:24px Georgia;border-bottom:1px solid var(--line)}main{max-width:1100px;margin:30px auto;padding:0 18px}h1{font:30px Georgia}h2{font:22px Georgia;margin-top:35px}.mia-saved{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.mia-saved a{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0}.mia-saved img{width:76px;height:90px;object-fit:contain;background:#f8f5f0}.mia-saved span{display:flex;flex-direction:column;gap:8px}.mia-saved small,.mia-empty{color:var(--muted)}.mia-saved button{border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer}.mia-empty{padding:24px 0}a{color:inherit}</style></head><body><div class="brand">MIA LINGERIE</div><main><h1>Favourites</h1><p>Styles you have saved in this browser.</p><div id="miaSavedProducts"></div><h2 id="history">Recently Viewed</h2><div id="miaRecentProducts"></div></main><script src="assets/member-nav.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Favourites & Recently Viewed | MIA LINGERIE</title><style>:root{--ink:#211d19;--gold:#b69b72;--line:#e6dfd5;--muted:#82796e}*{box-sizing:border-box}body{margin:0;font:14px Arial;color:var(--ink)}.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 5%;border-bottom:1px solid var(--line)}.brand .logo{font:24px Georgia;text-decoration:none;color:inherit}.back{display:inline-block;padding:10px 18px;background:var(--ink);color:#e8d6b7;text-decoration:none;font:bold 12px Arial;letter-spacing:1px}.back:hover{background:var(--gold);color:var(--ink)}main{max-width:1100px;margin:30px auto;padding:0 18px}h1{font:30px Georgia}h2{font:22px Georgia;margin-top:35px}.mia-saved{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.mia-saved a{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0}.mia-saved img{width:76px;height:90px;object-fit:contain;background:#f8f5f0}.mia-saved span{display:flex;flex-direction:column;gap:8px}.mia-saved small,.mia-empty{color:var(--muted)}.mia-saved button{border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer}.mia-empty{padding:24px 0}a{color:inherit}</style></head><body><div class="brand"><a class="logo" href="index.html">MIA LINGERIE</a><a class="back" href="index.html" data-en="← BACK TO HOME" data-zh="← 返回首页">← BACK TO HOME</a></div><main><h1>Favourites</h1><p>Styles you have saved in this browser.</p><div id="miaSavedProducts"></div><h2 id="history">Recently Viewed</h2><div id="miaRecentProducts"></div></main><script src="assets/member-nav.js"></script><script>
+/* 返回首页按钮跟随顶部语言切换（与 member-nav.js 共用 mia_lingerie_lang） */
+(function(){
+  function applyLang(){
+    var v="en";
+    try{v=localStorage.getItem("mia_lingerie_lang")||"en";}catch(e){}
+    if(v!=="zh")v="en";
+    document.querySelectorAll(".back[data-en]").forEach(function(el){
+      el.textContent=el.getAttribute("data-"+v);
+    });
+  }
+  applyLang();
+  document.addEventListener("click",function(e){
+    if(e.target&&e.target.closest&&e.target.closest("#miaLang"))setTimeout(applyLang,0);
+  });
+  window.addEventListener("storage",applyLang);
+})();
+</script></body></html>

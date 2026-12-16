@@ -1,1 +1,217 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Account | MIA LINGERIE</title><style>*{box-sizing:border-box}body{margin:0;font:14px Arial;color:#211d19;background:#f7f4ef}.brand{background:#fff;padding:22px 5%;font:24px Georgia;letter-spacing:2px}main{max-width:760px;margin:55px auto;padding:35px 28px;background:#fff;border:1px solid #e6dfd5}h1{font:30px Georgia}p{color:#82796e;line-height:1.8}.links{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.links a{padding:11px 15px;border:1px solid #e6dfd5;text-decoration:none;color:#211d19}.status{padding:18px;background:#f7f4ef;border-left:3px solid #b69b72;line-height:1.7}</style></head><body><div class="brand">MIA LINGERIE</div><main><h1>My Account</h1><div class="links"><a href="login.html">Sign in</a><a href="#orders">My orders</a><a href="#messages">Messages</a></div><section class="status" id="accountStatus">Sign in or create an account to manage your MIA LINGERIE shopping bag. Order history and customer messages will be added in a later phase.</section><p id="accountEmail" style="margin-top:16px"></p><button id="accountSignOut" type="button" style="display:none;padding:12px 18px;background:#211d19;color:#e8d6b7;border:0;cursor:pointer">SIGN OUT</button></main><script src="assets/member-nav.js"></script><script>window.addEventListener("mia-auth-changed",function(e){var u=e.detail.user;document.getElementById("accountEmail").textContent=u?"Signed in as "+u.email:"You are not signed in.";document.getElementById("accountSignOut").style.display=u?"inline-block":"none";});document.getElementById("accountSignOut").addEventListener("click",function(){if(window.MIA_AUTH)window.MIA_AUTH.signOut().then(function(){location.href="index.html";});});window.MIA_AUTH_READY&&window.MIA_AUTH_READY.then(function(u){document.getElementById("accountEmail").textContent=u?"Signed in as "+u.email:"You are not signed in.";document.getElementById("accountSignOut").style.display=u?"inline-block":"none";});</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Account | MIA LINGERIE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ef;color:#211d19;font:14px Arial,sans-serif}
+a{color:inherit}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#fff;border-bottom:1px solid #e6dfd5;flex-wrap:wrap;gap:10px}
+.topbar .logo{font:22px Georgia,serif;letter-spacing:2px;text-decoration:none}
+.back{display:inline-block;padding:10px 18px;background:#211d19;color:#e8d6b7;text-decoration:none;font-weight:bold;letter-spacing:1px;font-size:12px}
+.back:hover{background:#b69b72;color:#211d19}
+main{max-width:1000px;margin:35px auto;padding:0 16px}
+.panel{background:#fff;border:1px solid #e6dfd5;padding:28px;margin-bottom:22px}
+h1{font:32px Georgia,serif;margin:0 0 6px}
+h2{font:22px Georgia,serif;margin:0 0 16px}
+.sub{color:#82796e;line-height:1.7;margin:0 0 18px}
+.btn{display:inline-block;padding:13px 20px;border:0;background:#211d19;color:#e8d6b7;font-weight:bold;letter-spacing:1px;cursor:pointer;font-size:12px;text-decoration:none}
+.btn.gold{background:#b69b72;color:#211d19}
+.btn.ghost{background:#fff;color:#211d19;border:1px solid #e6dfd5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.muted{color:#82796e;font-size:12px;line-height:1.7}
+.badge{font-size:11px;padding:4px 10px;border:1px solid #e6dfd5;background:#f7f4ef;letter-spacing:.5px}
+.badge.pending{border-color:#b69b72;color:#8a6d3b}
+.badge.cancelled{color:#a33;border-color:#e0c2c2}
+.order{border-top:1px solid #e6dfd5;padding:18px 0}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #e6dfd5;vertical-align:top}
+th{font-size:11px;letter-spacing:.5px;color:#82796e;font-weight:normal}
+.total{font-weight:bold}
+.empty{color:#82796e;padding:28px 0;text-align:center;line-height:1.8}
+select,input[type=number]{padding:8px 10px;border:1px solid #e6dfd5;font:13px Arial;background:#fff;color:#211d19}
+.tools{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.tools label{font-size:11px;color:#82796e;display:block}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="logo" href="index.html">MIA LINGERIE</a>
+  <a class="back" href="index.html" data-en="← BACK TO HOME" data-zh="← 返回首页">← BACK TO HOME</a>
+</div>
+
+<main>
+  <h1>My Account 我的账号</h1>
+  <p class="sub" id="intro">Sign in to view your orders and manage your account.</p>
+
+  <!-- 未登录 -->
+  <section class="panel" id="guestPanel">
+    <h2>You are not signed in 尚未登录</h2>
+    <p class="sub">Sign in or create an account to place orders and view your order history.<br>登录或注册后即可下单并查看订单记录。</p>
+    <a class="btn" href="login.html">SIGN IN 登录</a>
+    <a class="btn gold" href="register.html">CREATE ACCOUNT 注册</a>
+  </section>
+
+  <!-- 已登录 -->
+  <section class="panel hidden" id="profilePanel">
+    <div class="row">
+      <div>
+        <h2 style="margin-bottom:4px" id="profileName">—</h2>
+        <div class="muted" id="profileMeta">—</div>
+      </div>
+      <button class="btn ghost" type="button" id="btnLogout">SIGN OUT 退出登录</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="ordersPanel">
+    <h2>My orders 我的订单</h2>
+    <div id="myOrders"><div class="empty">Loading…</div></div>
+  </section>
+
+  <section class="panel hidden" id="adminPanel">
+    <div class="row">
+      <h2 style="margin:0">All orders 全部订单（管理员）</h2>
+      <span class="badge" id="adminCount">0</span>
+    </div>
+    <div id="adminOrders"><div class="empty">Loading…</div></div>
+  </section>
+</main>
+
+<script src="assets/firebase-auth-loader.js"></script>
+<script src="assets/member-nav.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "$"+(Number(n)||0).toFixed(2)}
+var STATUS=["pending","confirmed","shipped","completed","cancelled"];
+var LABEL={pending:"Pending · 待确认",confirmed:"Confirmed · 已确认",shipped:"Shipped · 已发货",completed:"Completed · 已完成",cancelled:"Cancelled · 已取消"};
+function date(ts){try{return ts&&ts.toDate?ts.toDate().toLocaleString():""}catch(e){return ""}}
+
+function itemsTable(items){
+ if(!items||!items.length)return "";
+ return '<table><thead><tr><th>Product 商品</th><th>Options 规格</th><th>Unit price 单价</th><th>Qty 数量</th><th>Line total 小计</th></tr></thead><tbody>'+
+  items.map(function(i){
+   return '<tr><td>'+(i.url?'<a href="'+esc(i.url)+'"><u>'+esc(i.name||i.sku)+'</u></a>':esc(i.name||i.sku))+'<br><span class="muted">SKU: '+esc(i.sku)+'</span></td>'+
+   '<td class="muted">'+esc((i.options||[]).join(" · "))+'</td>'+
+   '<td>'+money(i.unitPrice)+' / '+esc(i.unit||"pc")+'</td>'+
+   '<td>'+(Number(i.qty)||0)+'</td>'+
+   '<td>'+money(i.lineTotal)+'</td></tr>';
+  }).join("")+'</tbody></table>';
+}
+function customerLine(o){
+ var c=o.customer||{};
+ var parts=[c.name,c.company,c.country,c.phone].filter(Boolean).join(" · ");
+ return esc(parts)+(c.address?"<br>"+esc(c.address):"")+(o.notes?'<br><span class="muted">Note: '+esc(o.notes)+"</span>":"");
+}
+function orderHead(o){
+ return '<div class="row"><span class="muted">Order '+esc(o.id)+" · "+esc(date(o.createdAt))+(o.email?"<br>"+esc(o.email):"")+'</span>'+
+  '<span class="badge '+esc(o.status)+'">'+esc(LABEL[o.status]||o.status)+"</span></div>";
+}
+function totals(o){
+ return '<div class="row" style="margin-top:12px"><span class="muted">'+customerLine(o)+'</span>'+
+  '<span class="total">Estimated subtotal 参考小计: '+money(o.subtotal)+
+  (o.confirmedTotal!=null?'<br><span style="color:#8a6d3b">Confirmed total 确认金额: '+money(o.confirmedTotal)+"</span>":"")+"</span></div>";
+}
+
+function renderMine(orders){
+ var el=$("myOrders");
+ if(!orders.length){el.innerHTML='<div class="empty">No orders yet. Add products to your bag and proceed to checkout.<br>还没有订单，去挑选商品吧。</div>';return}
+ el.innerHTML=orders.map(function(o){return '<div class="order">'+orderHead(o)+itemsTable(o.items)+totals(o)+"</div>"}).join("");
+}
+
+function renderAdmin(orders){
+ var el=$("adminOrders");
+ $("adminCount").textContent=orders.length+" orders";
+ if(!orders.length){el.innerHTML='<div class="empty">No orders yet · 暂无订单</div>';return}
+ el.innerHTML=orders.map(function(o){
+  return '<div class="order">'+orderHead(o)+itemsTable(o.items)+totals(o)+
+   '<div class="tools">'+
+   '<label>Status 状态<br><select data-status="'+esc(o.id)+'">'+STATUS.map(function(s){return '<option value="'+s+'"'+(s===o.status?" selected":"")+">"+esc(LABEL[s])+"</option>"}).join("")+"</select></label>"+
+   '<label>Confirmed total 确认金额 (USD)<br><input type="number" step="0.01" min="0" data-total="'+esc(o.id)+'" value="'+(o.confirmedTotal!=null?o.confirmedTotal:"")+'" placeholder="'+money(o.subtotal)+'" style="width:130px"></label>'+
+   '<button class="btn gold" type="button" data-save="'+esc(o.id)+'">SAVE 保存</button>'+
+   "</div></div>";
+ }).join("");
+
+ el.querySelectorAll("[data-save]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   var id=btn.getAttribute("data-save");
+   var status=el.querySelector('[data-status="'+id+'"]').value;
+   var total=el.querySelector('[data-total="'+id+'"]').value;
+   btn.disabled=true;
+   var patch={status:status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+   if(total!=="")patch.confirmedTotal=Number(total);
+   window.MIA_DB.collection("orders").doc(id).update(patch).then(function(){
+    btn.textContent="SAVED ✓";setTimeout(function(){btn.textContent="SAVE 保存";btn.disabled=false},1200);
+   }).catch(function(err){alert("Update failed: "+err.message);btn.disabled=false});
+  });
+ });
+}
+
+var offMine=null,offAll=null;
+
+function refresh(user){
+ $("guestPanel").classList.toggle("hidden",!!user);
+ $("profilePanel").classList.toggle("hidden",!user);
+ $("ordersPanel").classList.toggle("hidden",!user);
+ if(offMine){offMine();offMine=null}
+ if(offAll){offAll();offAll=null}
+ if(!user){$("adminPanel").classList.add("hidden");$("intro").textContent="Sign in to view your orders and manage your account.";return}
+
+ var p=window.MIA_PROFILE||{};
+ $("profileName").textContent=p.name||user.displayName||user.email;
+ var meta=[user.email,p.company,p.country,p.phone].filter(Boolean).join(" · ");
+ $("profileMeta").textContent=meta+(window.MIA_IS_ADMIN(user)?" · ADMIN 管理员":"");
+ $("intro").textContent="Welcome back. Your order history is listed below. · 欢迎回来，以下是您的订单记录。";
+
+ offMine=window.MIA_DB.collection("orders").where("uid","==",user.uid).orderBy("createdAt","desc").onSnapshot(function(snap){
+  renderMine(snap.docs.map(function(d){return Object.assign({id:d.id},d.data())}));
+ },function(err){
+  $("myOrders").innerHTML='<div class="empty">Could not load orders: '+esc(err.message)+"<br>如果提示需要索引，请点击浏览器控制台报错里的链接创建索引。</div>";
+ });
+
+ var admin=window.MIA_IS_ADMIN(user);
+ $("adminPanel").classList.toggle("hidden",!admin);
+ if(admin){
+  offAll=window.MIA_DB.collection("orders").orderBy("createdAt","desc").onSnapshot(function(snap){
+   renderAdmin(snap.docs.map(function(d){return Object.assign({id:d.id},d.data())}));
+  },function(err){
+   $("adminOrders").innerHTML='<div class="empty">Could not load orders: '+esc(err.message)+"</div>";
+  });
+ }
+}
+
+document.addEventListener("mia-auth-changed",function(e){refresh(e.detail&&e.detail.user)});
+window.MIA_AUTH_READY.then(function(user){refresh(user)}).catch(function(err){
+ $("myOrders").innerHTML='<div class="empty">Sign-in service unavailable: '+esc(err.message)+"</div>";
+});
+$("btnLogout").addEventListener("click",function(){
+ window.MIA_AUTH.signOut().then(function(){location.href="index.html"});
+});
+})();
+</script>
+<script>
+/* 返回首页按钮跟随顶部语言切换（与 member-nav.js 共用 mia_lingerie_lang） */
+(function(){
+  function applyLang(){
+    var v="en";
+    try{v=localStorage.getItem("mia_lingerie_lang")||"en";}catch(e){}
+    if(v!=="zh")v="en";
+    document.querySelectorAll(".back[data-en]").forEach(function(el){
+      el.textContent=el.getAttribute("data-"+v);
+    });
+  }
+  applyLang();
+  document.addEventListener("click",function(e){
+    if(e.target&&e.target.closest&&e.target.closest("#miaLang"))setTimeout(applyLang,0);
+  });
+  window.addEventListener("storage",applyLang);
+})();
+</script>
+</body>
+</html>

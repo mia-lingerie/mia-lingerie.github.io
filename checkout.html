@@ -1,23 +1,183 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout | MIA LINGERIE</title>
 <style>
 :root{--ink:#211d19;--gold:#b69b72;--paper:#f7f4ef;--line:#e6dfd5;--muted:#82796e}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px Arial,sans-serif;background:#fff}a{color:inherit;text-decoration:none}
-header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.logo{font:24px Georgia,serif;letter-spacing:2px}.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold);margin-top:5px}
-main{max-width:1050px;margin:40px auto;padding:0 20px}h1{font:36px Georgia,serif;margin:0 0 8px}.intro{color:var(--muted);line-height:1.7}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;margin-top:28px}.panel{border:1px solid var(--line);padding:24px;background:#fff}.panel h2{font:22px Georgia,serif;margin:0 0 20px}
-label{display:block;font-size:11px;letter-spacing:.5px;margin:14px 0;color:#61584e}input,textarea{display:block;width:100%;padding:12px;border:1px solid var(--line);margin-top:7px;font:14px Arial;background:#fff}textarea{min-height:90px;resize:vertical}
-.order-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.6}.total{display:flex;justify-content:space-between;font-weight:bold;font-size:17px;padding-top:18px}
-.note{background:var(--paper);padding:14px;font-size:12px;line-height:1.7;color:#655d53;margin-top:18px}.pay{width:100%;padding:15px;border:0;background:#211d19;color:#fff;font-weight:bold;letter-spacing:1px;margin-top:18px;cursor:not-allowed;opacity:.65}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:35px}@media(max-width:700px){.layout{grid-template-columns:1fr}main{margin:25px auto}.panel{padding:18px}}
-</style></head><body>
-<header><a class="logo" href="index.html">MIA LINGERIE<small>WHOLESALE · PRODUCT CATALOGUE</small></a><a href="index.html">CONTINUE SHOPPING</a></header>
-<main><h1>Checkout</h1><p class="intro">Review your order and provide your contact and delivery details. Our team will confirm shipping and final wholesale pricing.</p>
-<div class="layout"><section class="panel"><h2>Customer details</h2><form id="checkoutForm">
-<label>Full name<input name="name" autocomplete="name" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Country / Region<input name="country" autocomplete="country-name" required></label><label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label><label>Delivery address<textarea name="address" autocomplete="street-address" required></textarea></label><label>Order notes<textarea name="notes" placeholder="Preferred shipping method, special requests, etc."></textarea></label>
-<button class="pay" type="button" disabled>PAYPAL PAYMENT — COMING SOON</button><p class="note" id="checkoutNotice">PayPal has not yet been connected. No payment will be taken and this form does not submit an order. Your cart remains saved in this browser.</p>
-</form></section><aside class="panel"><h2>Order summary</h2><div id="checkoutItems"></div><div class="total"><span>Estimated subtotal</span><span id="checkoutTotal">$0.00</span></div><p class="note">Shipping and any applicable taxes are not included. Final amount and availability must be confirmed before payment.</p></aside></div></main>
-<footer>MIA LINGERIE · Secure online payment integration will be added after PayPal setup.</footer>
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font:22px Georgia,serif;letter-spacing:2px}.logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold);margin-top:5px}
+.back{display:inline-block;padding:10px 18px;background:var(--ink);color:#e8d6b7;font-weight:bold;letter-spacing:1px;font-size:12px}
+.back:hover{background:var(--gold);color:var(--ink)}
+main{max-width:1050px;margin:35px auto;padding:0 20px}
+h1{font:34px Georgia,serif;margin:0 0 8px}h2{font:22px Georgia,serif;margin:0 0 18px}
+.intro{color:var(--muted);line-height:1.7}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;margin-top:26px}
+.panel{border:1px solid var(--line);padding:24px;background:#fff}
+label{display:block;font-size:11px;letter-spacing:.5px;margin:14px 0;color:#61584e}
+input,textarea{display:block;width:100%;padding:12px;border:1px solid var(--line);margin-top:7px;font:14px Arial;background:#fff;color:var(--ink)}
+textarea{min-height:86px;resize:vertical}
+.order-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.6}
+.total{display:flex;justify-content:space-between;font-weight:bold;font-size:17px;padding-top:18px}
+.note{background:var(--paper);padding:14px;font-size:12px;line-height:1.7;color:#655d53;margin-top:16px}
+.submit{width:100%;padding:15px;border:0;background:var(--ink);color:#e8d6b7;font-weight:bold;letter-spacing:1px;margin-top:16px;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:not-allowed}
+.success{border:1px solid var(--gold);background:#fbf7f0;padding:28px;line-height:1.9}
+.success h2{font:26px Georgia,serif;margin:0 0 10px}
+.btn{display:inline-block;padding:13px 20px;background:var(--ink);color:#e8d6b7;font-weight:bold;letter-spacing:1px;font-size:12px;margin-right:8px}
+.btn.gold{background:var(--gold);color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:32px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}main{margin:25px auto}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">MIA LINGERIE<small>WHOLESALE · PRODUCT CATALOGUE</small></a>
+  <a class="back" href="index.html" data-en="← BACK TO HOME" data-zh="← 返回首页">← BACK TO HOME</a>
+</header>
+
+<main>
+  <h1>Checkout 结算</h1>
+  <p class="intro">Review your order and provide your contact and delivery details. Our team will confirm shipping and final wholesale pricing before payment.<br>请核对订单并填写收货信息，我们会先确认运费与最终批发价，再安排付款。</p>
+
+  <div class="layout" id="checkoutBox">
+    <section class="panel">
+      <h2>Customer details 收货信息</h2>
+      <form id="checkoutForm">
+        <label>Full name 姓名<input name="name" autocomplete="name" required></label>
+        <label>Company 公司（选填）<input name="company" autocomplete="organization"></label>
+        <label>Email address 邮箱<input name="email" type="email" autocomplete="email" required></label>
+        <label>Country / Region 国家或地区<input name="country" autocomplete="country-name" required></label>
+        <label>Phone / WhatsApp 电话<input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Delivery address 收货地址<textarea name="address" autocomplete="street-address" required></textarea></label>
+        <label>Order notes 备注<textarea name="notes" placeholder="Preferred shipping method, special requests, etc."></textarea></label>
+        <button class="submit" type="submit" id="btnSubmit">SUBMIT ORDER 提交订单</button>
+        <p class="note">No payment is taken at this step. We will confirm availability, shipping and the final wholesale total, then send you a payment link.<br>此步骤不收款。我们会先确认库存、运费与最终金额，再发送付款链接。</p>
+        <p class="note" id="formMsg" style="display:none;color:#a33"></p>
+      </form>
+    </section>
+    <aside class="panel">
+      <h2>Order summary 订单摘要</h2>
+      <div id="checkoutItems"></div>
+      <div class="total"><span>Estimated subtotal 参考小计</span><span id="checkoutTotal">$0.00</span></div>
+      <p class="note">Shipping and any applicable taxes are not included. Final amount and availability must be confirmed before payment.</p>
+    </aside>
+  </div>
+
+  <div class="success" id="doneBox" hidden>
+    <h2>Thank you — your order has been submitted 订单已提交</h2>
+    <p>Order number 订单号：<b id="doneId"></b></p>
+    <p>Our team will confirm availability, shipping and the final wholesale total, then contact you with a payment link.<br>我们会尽快确认并与您联系。</p>
+    <p style="margin-top:16px">
+      <a class="btn" href="account.html">VIEW MY ORDERS 查看订单</a>
+      <a class="btn gold" href="index.html">CONTINUE SHOPPING 继续看商品</a>
+    </p>
+  </div>
+</main>
+
+<footer>MIA LINGERIE · Wholesale &amp; Retail · Prices and availability subject to confirmation</footer>
+
+<script src="assets/firebase-auth-loader.js"></script>
+<script src="assets/member-nav.js"></script>
 <script>
-(function(){var key="mia_lingerie_cart_v1";function money(n){return "$"+(Number(n)||0).toFixed(2)}var items=[];try{items=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}var target=document.getElementById("checkoutItems");if(!items.length){target.innerHTML='<p class="intro">Your shopping bag is empty. <a href="index.html"><u>Browse products</u></a>.</p>'}else{target.innerHTML=items.map(function(x){return '<div class="order-line"><span><b>'+String(x.name).replace(/[&<>]/g,"")+'</b><br>SKU: '+String(x.sku).replace(/[&<>]/g,"")+' · '+(x.options||[]).join(" · ")+'<br>Qty: '+x.qty+'</span><b>'+money((Number(x.price)||0)*(Number(x.qty)||0))+'</b></div>'}).join("")}document.getElementById("checkoutTotal").textContent=money(items.reduce(function(s,x){return s+(Number(x.price)||0)*(Number(x.qty)||0)},0))})();
-</script><script src="assets/member-nav.js"></script></body></html>
+(function(){
+"use strict";
+var KEY="mia_lingerie_cart_v1";
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function money(n){return "$"+(Number(n)||0).toFixed(2)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function $(id){return document.getElementById(id)}
+
+function renderSummary(){
+ var items=read(),target=$("checkoutItems");
+ if(!items.length){
+  target.innerHTML='<p class="intro">Your shopping bag is empty. <a href="index.html"><u>Browse products 看商品</u></a>.</p>';
+ }else{
+  target.innerHTML=items.map(function(x){
+   return '<div class="order-line"><span><b>'+esc(x.name)+'</b><br>SKU: '+esc(x.sku)+" · "+esc((x.options||[]).join(" · "))+"<br>Qty: "+(Number(x.qty)||0)+" "+esc(x.unit||"pc")+"</span><b>"+money((Number(x.price)||0)*(Number(x.qty)||0))+"</b></div>";
+  }).join("");
+ }
+ $("checkoutTotal").textContent=money(items.reduce(function(s,x){return s+(Number(x.price)||0)*(Number(x.qty)||0)},0));
+ $("btnSubmit").disabled=!items.length;
+}
+
+window.MIA_AUTH_READY.then(function(user){
+ if(!user){location.replace(window.MIA_LOGIN_URL());return;}
+ var form=$("checkoutForm"),p=window.MIA_PROFILE||{};
+ if(!form.name.value)form.name.value=p.name||user.displayName||"";
+ if(!form.company.value)form.company.value=p.company||"";
+ if(!form.email.value)form.email.value=user.email||"";
+ if(!form.country.value)form.country.value=p.country||"";
+ if(!form.phone.value)form.phone.value=p.phone||"";
+ renderSummary();
+}).catch(function(err){
+ $("formMsg").style.display="block";
+ $("formMsg").textContent="Sign-in service unavailable: "+err.message;
+});
+
+$("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var form=e.target,btn=$("btnSubmit"),msg=$("formMsg");
+ var items=read();
+ if(!items.length){alert("Your shopping bag is empty.");return;}
+ btn.disabled=true;msg.style.display="none";
+ var order={
+  uid:window.MIA_USER.uid,
+  email:window.MIA_USER.email||"",
+  customer:{
+   name:form.name.value.trim(),
+   company:form.company.value.trim(),
+   country:form.country.value.trim(),
+   phone:form.phone.value.trim(),
+   address:form.address.value.trim()
+  },
+  items:items.map(function(x){
+   var unitPrice=Number(x.price)||0,qty=Number(x.qty)||0;
+   return {sku:x.sku||"",name:x.name||"",options:Array.isArray(x.options)?x.options:[],unit:x.unit||"pc",qty:qty,unitPrice:unitPrice,lineTotal:+(unitPrice*qty).toFixed(2),image:x.image||"",url:x.url||""};
+  }),
+  subtotal:+items.reduce(function(s,x){return s+(Number(x.price)||0)*(Number(x.qty)||0)},0).toFixed(2),
+  confirmedTotal:null,
+  currency:"USD",
+  status:"pending",
+  notes:form.notes.value.trim(),
+  createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+  updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+ };
+ window.MIA_DB.collection("orders").add(order).then(function(ref){
+  localStorage.removeItem(KEY);
+  window.dispatchEvent(new Event("storage"));
+  if(window.MIA_DB&&window.MIA_USER){window.MIA_DB.collection("carts").doc(window.MIA_USER.uid).set({items:[],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){});}
+  $("checkoutBox").hidden=true;
+  $("doneId").textContent=ref.id;
+  $("doneBox").hidden=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+ }).catch(function(err){
+  msg.style.display="block";
+  msg.textContent="Could not submit the order: "+(err.message||err);
+  btn.disabled=false;
+ });
+});
+})();
+</script>
+<script>
+/* 返回首页按钮跟随顶部语言切换（与 member-nav.js 共用 mia_lingerie_lang） */
+(function(){
+  function applyLang(){
+    var v="en";
+    try{v=localStorage.getItem("mia_lingerie_lang")||"en";}catch(e){}
+    if(v!=="zh")v="en";
+    document.querySelectorAll(".back[data-en]").forEach(function(el){
+      el.textContent=el.getAttribute("data-"+v);
+    });
+  }
+  applyLang();
+  document.addEventListener("click",function(e){
+    if(e.target&&e.target.closest&&e.target.closest("#miaLang"))setTimeout(applyLang,0);
+  });
+  window.addEventListener("storage",applyLang);
+})();
+</script>
+</body>
+</html>
