@@ -20,6 +20,7 @@
       var first=true;
       window.MIA_AUTH.onAuthStateChanged(function(user){
         window.MIA_USER=user||null;
+        if(location.pathname.endsWith("/checkout.html")&&!user){location.replace(window.MIA_LOGIN_URL());}
         document.dispatchEvent(new CustomEvent("mia-auth-changed",{detail:{user:window.MIA_USER}}));
         if(first){first=false;resolve(window.MIA_USER);}
         var login=document.querySelector("#miaMemberBar .mia-login");
