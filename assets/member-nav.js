@@ -20,4 +20,10 @@ function toggleFav(item){var a=read(FAV),i=a.findIndex(function(x){return x.url=
 document.querySelectorAll('a[href*="/p/"],a[href^="p/"]').forEach(function(a){if(!a.querySelector("img")||a.querySelector(".mia-card-fav"))return;var u=new URL(a.getAttribute("href"),location.href),item={sku:(a.querySelector(".csku")||{}).textContent||"",name:(a.querySelector("b")||{}).textContent||a.textContent.trim(),url:u.pathname,image:(a.querySelector("img")||{}).src||""};var b=document.createElement("button");b.type="button";b.className="mia-card-fav"+(isFav(item.url)?" active":"");b.textContent=isFav(item.url)?"♥":"☆";b.setAttribute("aria-label","Save to favourites");b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();toggleFav(item);b.classList.toggle("active",isFav(item.url));b.textContent=isFav(item.url)?"♥":"☆"});a.insertBefore(b,a.firstChild)});
 if(path.endsWith("/favorites.html")){var f=read(FAV),h=read(HIST),target=document.getElementById("miaSavedProducts"),recent=document.getElementById("miaRecentProducts");function cards(arr){if(!arr.length)return '<p class="mia-empty">No products here yet. Browse the catalogue and save styles you like.</p>';return arr.map(function(x){return '<article class="mia-saved"><a href="'+esc(x.url)+'"><img src="'+esc(x.image)+'" alt=""><span><b>'+esc(x.name)+'</b><small>'+esc(x.sku)+'</small></span></a><button data-remove="'+esc(x.url)+'" aria-label="Remove">×</button></article>'}).join("")}if(target)target.innerHTML=cards(f);if(recent)recent.innerHTML=cards(h);document.addEventListener("click",function(e){var b=e.target.closest("[data-remove]");if(!b)return;write(FAV,read(FAV).filter(function(x){return x.url!==b.getAttribute("data-remove")}));b.closest(".mia-saved").remove();counts()})}
 counts();window.addEventListener("storage",counts);
+/* Firebase customer authentication is initialized once on every page using this member bar. */
+var authLoader=document.createElement("script");
+authLoader.src=root+"assets/firebase-auth-loader.js";
+authLoader.async=true;
+document.head.appendChild(authLoader);
+
 })();
