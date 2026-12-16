@@ -52,6 +52,6 @@ window.MIA_DB.collection("carts").doc(user.uid).get().then(function(snap){
 if(snap.exists&&Array.isArray(snap.data().items)){localStorage.setItem(KEY,JSON.stringify(snap.data().items));render();}
 else{window.MIA_DB.collection("carts").doc(user.uid).set({items:read(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}
 }).catch(function(){console.warn("Could not load saved cloud cart; keeping this browser's cart.");});
-});
+});if(window.MIA_AUTH_READY)window.MIA_AUTH_READY.then(function(user){if(user)document.dispatchEvent(new CustomEvent("mia-auth-changed",{detail:{user:user}}));}).catch(function(){});
 render();window.addEventListener("storage",render);
 })();
