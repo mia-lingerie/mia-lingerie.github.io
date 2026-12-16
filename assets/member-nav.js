@@ -21,9 +21,12 @@ document.querySelectorAll('a[href*="/p/"],a[href^="p/"]').forEach(function(a){if
 if(path.endsWith("/favorites.html")){var f=read(FAV),h=read(HIST),target=document.getElementById("miaSavedProducts"),recent=document.getElementById("miaRecentProducts");function cards(arr){if(!arr.length)return '<p class="mia-empty">No products here yet. Browse the catalogue and save styles you like.</p>';return arr.map(function(x){return '<article class="mia-saved"><a href="'+esc(x.url)+'"><img src="'+esc(x.image)+'" alt=""><span><b>'+esc(x.name)+'</b><small>'+esc(x.sku)+'</small></span></a><button data-remove="'+esc(x.url)+'" aria-label="Remove">×</button></article>'}).join("")}if(target)target.innerHTML=cards(f);if(recent)recent.innerHTML=cards(h);document.addEventListener("click",function(e){var b=e.target.closest("[data-remove]");if(!b)return;write(FAV,read(FAV).filter(function(x){return x.url!==b.getAttribute("data-remove")}));b.closest(".mia-saved").remove();counts()})}
 counts();window.addEventListener("storage",counts);
 /* Firebase customer authentication is initialized once on every page using this member bar. */
+if(!window.MIA_AUTH_READY&&!document.querySelector('script[data-mia-firebase-loader]')){
 var authLoader=document.createElement("script");
 authLoader.src=root+"assets/firebase-auth-loader.js";
 authLoader.async=true;
+authLoader.setAttribute("data-mia-firebase-loader","1");
 document.head.appendChild(authLoader);
+}
 
 })();
