@@ -2,7 +2,7 @@
 "use strict";
 var KEY="mia_lingerie_cart_v1";
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
-function save(items){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function save(items){localStorage.setItem(KEY,JSON.stringify(items));render();if(window.MIA_USER&&window.MIA_DB){window.MIA_DB.collection("carts").doc(window.MIA_USER.uid).set({items:items,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){console.warn("Cart cloud sync failed; local cart is still saved.");});}}
 function money(n){return "$"+(Number(n)||0).toFixed(2)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function count(items){return items.reduce(function(n,x){return n+(Number(x.qty)||0)},0)}
@@ -33,7 +33,10 @@ shade.addEventListener("click",function(e){if(e.target===shade)close();var i,a;i
 var add=document.getElementById("miaAddToCart");
 var quantityRow=document.querySelector(".mia-quantity");
 if(add&&quantityRow&&add.parentNode) add.parentNode.insertBefore(quantityRow,add);
-if(add)add.addEventListener("click",function(){
+if(add)add.addEventListener("click",async function(){
+if(!window.MIA_AUTH_READY){location.href=(location.pathname.indexOf("/p/")===0?"../":"")+"login.html";return;}
+try{await window.MIA_AUTH_READY;}catch(e){alert("Sign-in service is temporarily unavailable. Please try again later.");return;}
+if(!window.MIA_USER){location.href=window.MIA_LOGIN_URL?window.MIA_LOGIN_URL():"login.html";return;}
 var info=document.querySelector(".info")||document,groups=Array.from(info.querySelectorAll(".mia-option-group")),options=[];
 for(var i=0;i<groups.length;i++){var active=groups[i].querySelector(".choice.active");if(!active){alert("Please select "+(groups[i].getAttribute("data-mia-option")||"an option").toLowerCase()+".");return}options.push((groups[i].getAttribute("data-mia-option")||"Option")+": "+active.textContent.trim())}
 var q=document.getElementById("miaOrderQuantity"),qty=Math.floor(Number(q&&q.value)||1);if(qty<1){alert("Please enter a quantity of at least 1.");return}
@@ -41,6 +44,14 @@ var skuNode=info.querySelector(".sku"),nameNode=info.querySelector("h1"),sku=sku
 var tier=info.querySelector(".tiers tr:first-child td:last-child"),match=tier&&tier.textContent.match(/[\d]+(?:\.[\d]{1,2})?/),price=match?Number(match[0]):0,unit=(typeof UNIT!=="undefined"&&UNIT)?UNIT:"unit",img=document.getElementById("mainImg");
 var item={sku:sku,name:name,options:options,qty:qty,price:price,unit:unit,image:img?img.src:"",url:location.href},items=read(),key=[sku,options.join("|")].join("::"),existing=items.find(function(x){return x.key===key});
 if(existing)existing.qty+=qty;else{item.key=key;items.push(item)}save(items);open();
+});
+
+document.addEventListener("mia-auth-changed",function(event){
+var user=event.detail&&event.detail.user;if(!user||!window.MIA_DB)return;
+window.MIA_DB.collection("carts").doc(user.uid).get().then(function(snap){
+if(snap.exists&&Array.isArray(snap.data().items)){localStorage.setItem(KEY,JSON.stringify(snap.data().items));render();}
+else{window.MIA_DB.collection("carts").doc(user.uid).set({items:read(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}
+}).catch(function(){console.warn("Could not load saved cloud cart; keeping this browser's cart.");});
 });
 render();window.addEventListener("storage",render);
 })();
