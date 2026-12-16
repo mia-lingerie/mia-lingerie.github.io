@@ -23,6 +23,51 @@
 
   window.MIA_LOGIN_URL=function(){return root()+"login.html?next="+encodeURIComponent(location.pathname+location.search);};
 
+  /* 顶部导航栏的「退出登录」按钮：登录后常驻显示，未登录时移除 */
+  function syncSignOut(user){
+    var bar=document.getElementById("miaMemberBar");
+    if(!bar)return;
+    var inner=bar.querySelector(".mia-member-inner");
+    if(!inner)return;
+    var btn=document.getElementById("miaSignOut");
+    if(!user){if(btn&&btn.parentNode)btn.parentNode.removeChild(btn);return;}
+    if(!btn){
+      btn=document.createElement("button");
+      btn.type="button";
+      btn.id="miaSignOut";
+      btn.className="mia-signout";
+      btn.style.cssText="border:1px solid #b69b72;border-radius:20px;padding:7px 13px;background:none;color:inherit;font:inherit;cursor:pointer";
+      btn.setAttribute("data-en","Sign out");
+      btn.setAttribute("data-zh","退出登录");
+      btn.addEventListener("click",function(){
+        btn.disabled=true;
+        window.MIA_AUTH.signOut().then(function(){
+          try{localStorage.removeItem("mia_auth_hint");}catch(e){}
+          location.href=root()+"index.html";
+        }).catch(function(){
+          btn.disabled=false;
+          alert("Sign out failed. Please try again.");
+        });
+      });
+      var login=bar.querySelector(".mia-login");
+      if(login&&login.parentNode)login.parentNode.insertBefore(btn,login.nextSibling);
+      else inner.appendChild(btn);
+    }
+    var lang=localStorage.getItem("mia_lingerie_lang")||"en";
+    btn.textContent=btn.getAttribute("data-"+lang)||"Sign out";
+  }
+
+  /* 语言切换时同步「退出登录」按钮文字（member-nav.js 的 setLang 只处理它自己生成的元素） */
+  document.addEventListener("click",function(e){
+    if(!e.target||!e.target.closest||!e.target.closest("#miaLang"))return;
+    setTimeout(function(){
+      var btn=document.getElementById("miaSignOut");
+      if(!btn)return;
+      var lang=localStorage.getItem("mia_lingerie_lang")||"en";
+      btn.textContent=btn.getAttribute("data-"+lang)||"Sign out";
+    },0);
+  },true);
+
   window.MIA_IS_ADMIN=function(user){
     if(!user)return false;
     if(ADMIN_EMAILS.indexOf((user.email||"").toLowerCase())>=0)return true;
@@ -78,7 +123,10 @@
         if(login){
           login.textContent=user?(user.displayName||user.email||"My account"):"Sign in";
           login.href=user?root()+"account.html":root()+"login.html";
+          if(user){login.removeAttribute("data-en");login.removeAttribute("data-zh");}
+          else{login.setAttribute("data-en","Sign in");login.setAttribute("data-zh","登录");}
         }
+        syncSignOut(user);
       },function(err){if(first){first=false;reject(err);}});
     }).catch(reject);
   });
