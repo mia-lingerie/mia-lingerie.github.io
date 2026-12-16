@@ -20,4 +20,4 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:35px}@media(m
 <footer>MIA LINGERIE · Secure online payment integration will be added after PayPal setup.</footer>
 <script>
 (function(){var key="mia_lingerie_cart_v1";function money(n){return "$"+(Number(n)||0).toFixed(2)}var items=[];try{items=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}var target=document.getElementById("checkoutItems");if(!items.length){target.innerHTML='<p class="intro">Your shopping bag is empty. <a href="index.html"><u>Browse products</u></a>.</p>'}else{target.innerHTML=items.map(function(x){return '<div class="order-line"><span><b>'+String(x.name).replace(/[&<>]/g,"")+'</b><br>SKU: '+String(x.sku).replace(/[&<>]/g,"")+' · '+(x.options||[]).join(" · ")+'<br>Qty: '+x.qty+'</span><b>'+money((Number(x.price)||0)*(Number(x.qty)||0))+'</b></div>'}).join("")}document.getElementById("checkoutTotal").textContent=money(items.reduce(function(s,x){return s+(Number(x.price)||0)*(Number(x.qty)||0)},0))})();
-</script></body></html>
+</script><script src="assets/member-nav.js"></script></body></html>
