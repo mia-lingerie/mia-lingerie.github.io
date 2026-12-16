@@ -13,9 +13,7 @@ window.addEventListener("DOMContentLoaded",function(){
    if(mode==="register"){
     var name=form.elements.name.value.trim();
     return window.MIA_AUTH.createUserWithEmailAndPassword(email,password).then(function(cred){
-     return cred.user.updateProfile({displayName:name}).then(function(){
-      return window.MIA_DB.collection("users").doc(cred.user.uid).set({email:email,displayName:name,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-     }).then(function(){location.href="account.html";});
+     return cred.user.updateProfile({displayName:name}).then(function(){location.href="account.html";});
     });
    }
    return window.MIA_AUTH.signInWithEmailAndPassword(email,password).then(function(){location.href=qs("next")||"account.html";});
