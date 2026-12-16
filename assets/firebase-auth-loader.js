@@ -2,7 +2,7 @@
 (function(){
   "use strict";
   var config={
-    apiKey:"AIzaSyC9Gs_nyWic3ImO3BELCfZao4CyNOeQPw",
+    apiKey:"AIzaSyC9Gs_nyWic3ImO3BELlCfZao4CyNOeQPw",
     authDomain:"mia-lingerie-store.firebaseapp.com",
     projectId:"mia-lingerie-store",
     storageBucket:"mia-lingerie-store.firebasestorage.app",
