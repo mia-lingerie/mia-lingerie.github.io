@@ -20,7 +20,7 @@ var css="#miaCartFab{position:fixed;right:20px;bottom:92px;z-index:9998;border:0
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 var fab=document.createElement("button");fab.id="miaCartFab";fab.type="button";fab.innerHTML='SHOPPING BAG <span id="miaCartCount">0</span>';document.body.appendChild(fab);
 var checkoutPath=location.pathname.indexOf("/p/")===0?"../checkout.html":"checkout.html";
-var shade=document.createElement("div");shade.id="miaCartShade";shade.innerHTML='<aside id="miaCartPanel" role="dialog" aria-modal="true" aria-label="Shopping cart"><div class="mia-cart-head"><strong>YOUR SHOPPING BAG</strong><button type="button" id="miaCartClose" aria-label="Close cart">×</button></div><div id="miaCartItems"></div><div class="mia-cart-foot"><div class="mia-cart-total"><span>Estimated subtotal</span><span id="miaCartTotal">$0.00</span></div><a class="mia-cart-checkout" href="'+checkoutPath+'">PROCEED TO CHECKOUT</a><p style="font-size:10px;color:#82796e;line-height:1.5;margin:10px 0 0">Prices are estimates. Shipping, final wholesale tier and availability will be confirmed before payment.</p></div></aside>';
+var shade=document.createElement("div");shade.id="miaCartShade";shade.innerHTML='<aside id="miaCartPanel" role="dialog" aria-modal="true" aria-label="Shopping cart"><div class="mia-cart-head"><strong>YOUR SHOPPING BAG</strong><button type="button" id="miaCartClose" aria-label="Close cart">×</button></div><div id="miaCartItems"></div><div class="mia-cart-foot"><div class="mia-cart-total"><span>Estimated subtotal</span><span id="miaCartTotal">$0.00</span></div><a class="mia-cart-checkout" href="'+checkoutPath+'">立即支付 / CHECKOUT</a><p style="font-size:10px;color:#82796e;line-height:1.5;margin:10px 0 0">Prices are estimates. Shipping, final wholesale tier and availability will be confirmed before payment.</p></div></aside>';
 document.body.appendChild(shade);
 function render(){
 var items=read(),list=document.getElementById("miaCartItems");
@@ -32,8 +32,15 @@ list.innerHTML=items.map(function(x,i){return '<div class="mia-cart-row"><img sr
 function open(){shade.classList.add("open")}function close(){shade.classList.remove("open")}
 fab.addEventListener("click",open);document.getElementById("miaCartClose").addEventListener("click",close);
 shade.addEventListener("click",function(e){if(e.target===shade)close();var i,a;if(e.target.hasAttribute("data-cart-inc")){i=+e.target.getAttribute("data-cart-inc");a=read();a[i].qty++;save(a)}if(e.target.hasAttribute("data-cart-dec")){i=+e.target.getAttribute("data-cart-dec");a=read();a[i].qty=Math.max(1,a[i].qty-1);save(a)}if(e.target.hasAttribute("data-cart-del")){i=+e.target.getAttribute("data-cart-del");a=read();a.splice(i,1);save(a)}});
+var inquiry=document.getElementById("inquiry");
 var add=document.getElementById("miaAddToCart");
 var quantityRow=document.querySelector(".mia-quantity");
+/* 商品页兜底：即使商品模板没有成功插入按钮，也由购物车公共脚本补齐 */
+if(!add&&inquiry&&inquiry.parentNode){
+  add=document.createElement("button");
+  add.id="miaAddToCart";add.type="button";add.textContent="ADD TO CART / 加入购物车";
+  inquiry.parentNode.insertBefore(add,inquiry);
+}
 if(add&&quantityRow&&add.parentNode) add.parentNode.insertBefore(quantityRow,add);
 
 /* 商品页第二个按钮：立即下单 */
@@ -41,7 +48,7 @@ var browsePath=location.pathname.indexOf("/p/")===0?"../index.html":"index.html"
 var buy=document.getElementById("miaBuyNow");
 if(!buy&&add&&add.parentNode){
   buy=document.createElement("button");buy.id="miaBuyNow";buy.type="button";
-  buy.textContent="ORDER NOW 立即下单";
+  buy.textContent="BUY NOW / CHECKOUT 立即结算";
   add.parentNode.insertBefore(buy,add.nextSibling);
 }
 var footLink=document.querySelector("#miaCartPanel .mia-cart-foot");
