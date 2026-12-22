@@ -147,40 +147,12 @@
     }, true)
   }
 
-  /* ---------- 结算页留资：字段名不同，单独接 ---------- */
-  function hookCheckoutForm() {
-    var form = document.getElementById('checkoutForm')
-    if (!form || form.__miaTracked) return
-    form.__miaTracked = true
-
-    form.addEventListener('submit', function () {
-      var email = val(form, 'email')
-      var phone = val(form, 'phone')
-      if (!email && !phone) return
-
-      var row = {
-        name: val(form, 'name') || null,
-        country: val(form, 'country') || null,
-        phone: phone || null,
-        email: email || null,
-        message: (val(form, 'notes') || '').slice(0, 4000) || null,
-        interest: 'Checkout enquiry',
-        source_page: (location.pathname + location.search).slice(0, 300),
-        visitor_id: visitorId(),
-      }
-
-      withGeo(function (g) {
-        row.city = g.city || null
-        row.country_code = g.cc || null
-        post('site_leads', row)
-      })
-    }, true)
-  }
+  /* 结算页不再走留资通道：订单由 checkout.html 直接同步到「电商管理」，
+     重复写进询盘留资只会让同一笔生意在平台里出现两次。 */
 
   function boot() {
     trackVisit()
     hookLeadForm()
-    hookCheckoutForm()
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
