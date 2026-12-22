@@ -29,6 +29,22 @@ textarea{min-height:86px;resize:vertical}
 .btn{display:inline-block;padding:13px 20px;background:var(--ink);color:#e8d6b7;font-weight:bold;letter-spacing:1px;font-size:12px;margin-right:8px}
 .btn.gold{background:var(--gold);color:var(--ink)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:32px}
+/* 支付面板 */
+.paybox{border:1px solid var(--line);padding:26px;background:#fff;margin-top:26px}
+.paybox h2{font:24px Georgia,serif;margin:0 0 6px}
+.paymeta{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 18px}
+.paymeta b{color:var(--ink)}
+.paybtn{display:block;width:100%;padding:15px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:bold 13px Arial;letter-spacing:1px;cursor:pointer;margin-top:10px;text-align:center}
+.paybtn:hover{background:var(--ink);color:#e8d6b7}
+.paybtn.paypal{border-color:#0070ba;color:#0070ba}
+.paybtn.paypal:hover{background:#0070ba;color:#fff}
+.paybtn.stripe{border-color:#635bff;color:#635bff}
+.paybtn.stripe:hover{background:#635bff;color:#fff}
+.paybtn:disabled{opacity:.5;cursor:not-allowed}
+.paycancel{display:block;width:100%;padding:12px;border:0;background:none;color:var(--muted);font:12px Arial;cursor:pointer;margin-top:14px;text-decoration:underline}
+.paystatus{background:var(--paper);padding:14px;font-size:12px;line-height:1.7;color:#655d53;margin-top:16px}
+.badge{display:inline-block;padding:3px 10px;font-size:11px;letter-spacing:1px;border:1px solid var(--gold);color:var(--gold);margin-left:8px}
+.badge.paid{background:var(--gold);color:#fff}
 @media(max-width:700px){.layout{grid-template-columns:1fr}main{margin:25px auto}.panel{padding:18px}}
 </style>
 </head>
@@ -40,7 +56,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:32px}
 
 <main>
   <h1>Checkout 结算</h1>
-  <p class="intro">Review your order and provide your contact and delivery details. Our team will confirm shipping and final wholesale pricing before payment.<br>请核对订单并填写收货信息，我们会先确认运费与最终批发价，再安排付款。</p>
+  <p class="intro" id="pageIntro">Review your order and provide your contact and delivery details.<br>请核对订单并填写收货信息。</p>
 
   <div class="layout" id="checkoutBox">
     <section class="panel">
@@ -54,7 +70,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:32px}
         <label>Delivery address 收货地址<textarea name="address" autocomplete="street-address" required></textarea></label>
         <label>Order notes 备注<textarea name="notes" placeholder="Preferred shipping method, special requests, etc."></textarea></label>
         <button class="submit" type="submit" id="btnSubmit">SUBMIT ORDER 提交订单</button>
-        <p class="note">No payment is taken at this step. We will confirm availability, shipping and the final wholesale total, then send you a payment link.<br>此步骤不收款。我们会先确认库存、运费与最终金额，再发送付款链接。</p>
+        <p class="note" id="payHint">You will choose a payment method on the next step.<br>下一步选择支付方式。</p>
         <p class="note" id="formMsg" style="display:none;color:#a33"></p>
       </form>
     </section>
@@ -62,14 +78,27 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:32px}
       <h2>Order summary 订单摘要</h2>
       <div id="checkoutItems"></div>
       <div class="total"><span>Estimated subtotal 参考小计</span><span id="checkoutTotal">$0.00</span></div>
-      <p class="note">Shipping and any applicable taxes are not included. Final amount and availability must be confirmed before payment.</p>
+      <p class="note">Shipping and any applicable taxes are not included.<br>运费与税费不含在内。</p>
     </aside>
   </div>
 
+  <!-- 支付选择：订单已创建，等待付款 -->
+  <div class="paybox" id="payBox" hidden>
+    <h2>Complete your payment 完成付款</h2>
+    <p class="paymeta">
+      Order number 订单号：<b id="payOrderNo"></b><span class="badge" id="payBadge">UNPAID 未支付</span><br>
+      Amount due 应付金额：<b id="payAmount"></b>
+    </p>
+    <button class="paybtn paypal" id="btnPayPal" type="button">Pay with PayPal 用 PayPal 支付</button>
+    <button class="paybtn stripe" id="btnStripe" type="button">Pay with card 信用卡支付（Stripe）</button>
+    <div class="paystatus" id="payStatus" style="display:none"></div>
+    <button class="paycancel" id="btnPayCancel" type="button" data-en="← Back to order details" data-zh="← 返回修改订单信息">← Back to order details</button>
+  </div>
+
   <div class="success" id="doneBox" hidden>
-    <h2>Thank you — your order has been submitted 订单已提交</h2>
-    <p>Order number 订单号：<b id="doneId"></b></p>
-    <p>Our team will confirm availability, shipping and the final wholesale total, then contact you with a payment link.<br>我们会尽快确认并与您联系。</p>
+    <h2 id="doneTitle">Thank you — your order has been submitted 订单已提交</h2>
+    <p>Order number 订单号：<b id="doneId"></b><span class="badge" id="doneBadge"></span></p>
+    <p id="doneText">Our team will confirm availability, shipping and the final wholesale total, then contact you.<br>我们会尽快确认并与您联系。</p>
     <p style="margin-top:16px">
       <a class="btn" href="account.html">VIEW MY ORDERS 查看订单</a>
       <a class="btn gold" href="index.html">CONTINUE SHOPPING 继续看商品</a>
@@ -85,10 +114,40 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:32px}
 (function(){
 "use strict";
 var KEY="mia_lingerie_cart_v1";
+
+/* 中转服务：订单同步与支付会话。密钥全部在服务端，前端只拿到跳转链接 */
+var RELAY="https://mia-track-relay.app.workbuddy.host";
+var SHARE="?sharecode=3BIWPBE6LL";
+
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function clearCart(){try{localStorage.removeItem(KEY)}catch(e){} try{window.dispatchEvent(new Event("storage"))}catch(e){}}
 function money(n){return "$"+(Number(n)||0).toFixed(2)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function $(id){return document.getElementById(id)}
+function show(id){var el=$(id);if(el)el.hidden=false}
+function hide(id){var el=$(id);if(el)el.hidden=true}
+
+function api(path,method,body){
+ var opt={method:method||"GET",headers:{}};
+ if(body){opt.headers["Content-Type"]="application/json";opt.body=JSON.stringify(body);}
+ return fetch(RELAY+path+SHARE,opt).then(function(r){
+  return r.text().then(function(t){
+   var d=null; try{d=t?JSON.parse(t):null}catch(e){d=null}
+   if(!r.ok){var err=new Error((d&&(d.message||d.error))||("http_"+r.status));err.data=d;err.status=r.status;throw err}
+   return d;
+  });
+ });
+}
+
+/* 订单号：日期 + 随机，方便客户口述与平台检索 */
+function genOrderNo(){
+ var d=new Date();
+ var y=d.getFullYear(),m=("0"+(d.getMonth()+1)).slice(-2),dd=("0"+d.getDate()).slice(-2);
+ var r="";
+ try{var a=new Uint8Array(4);crypto.getRandomValues(a);for(var i=0;i<a.length;i++)r+=("0"+a[i].toString(16)).slice(-2)}
+ catch(e){r=String(Math.random()).slice(2,10)}
+ return "MIA-"+y+m+dd+"-"+r.toUpperCase();
+}
 
 function renderSummary(){
  var items=read(),target=$("checkoutItems");
@@ -103,6 +162,150 @@ function renderSummary(){
  $("btnSubmit").disabled=!items.length;
 }
 
+function buildItems(items){
+ return items.map(function(x){
+  var unitPrice=Number(x.price)||0,qty=Number(x.qty)||0;
+  return {sku:x.sku||"",name:x.name||"",options:Array.isArray(x.options)?x.options:[],unit:x.unit||"pc",qty:qty,unitPrice:unitPrice,lineTotal:+(unitPrice*qty).toFixed(2),image:x.image||"",url:x.url||""};
+ });
+}
+
+function setBadge(el,status){
+ var map={paid:["PAID 已支付","badge paid"],partial:["PARTIAL 部分支付","badge"],unpaid:["UNPAID 未支付","badge"]};
+ var m=map[status]||map.unpaid;
+ el.className=m[1];el.textContent=m[0];
+}
+
+/* 当前待支付订单 */
+var pending={orderNo:"",amount:0,email:"",docRef:null};
+
+/* ---------- 支付面板 ---------- */
+function openPayBox(orderNo,amount){
+ pending.orderNo=orderNo;pending.amount=amount;
+ $("payOrderNo").textContent=orderNo;
+ $("payAmount").textContent=money(amount);
+ setBadge($("payBadge"),"unpaid");
+ hide("checkoutBox");
+ show("payBox");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function payStatus(msg,isErr){
+ var el=$("payStatus");
+ el.style.display="block";
+ el.style.color=isErr?"#a33":"";
+ el.textContent=msg;
+}
+
+function startPay(kind){
+ if(!pending.orderNo)return;
+ var btn=$(kind==="paypal"?"btnPayPal":"btnStripe");
+ var other=$(kind==="paypal"?"btnStripe":"btnPayPal");
+ btn.disabled=true;other.disabled=true;
+ payStatus(kind==="paypal"?"Redirecting to PayPal… 正在跳转到 PayPal…":"Redirecting to secure card payment… 正在跳转到安全支付页面…");
+ var path=kind==="paypal"?"/pay/paypal/create":"/pay/stripe/create";
+ api(path,"POST",{order_no:pending.orderNo}).then(function(d){
+  if(d&&d.url){location.href=d.url;return}
+  throw new Error("no_url");
+ }).catch(function(err){
+  btn.disabled=false;other.disabled=false;
+  var why=(err.data&&err.data.error)||"";
+  if(why==="already_paid"){payStatus("This order is already paid. 本订单已支付。");return}
+  payStatus("Could not start the payment. Please try again. 支付未能发起，请重试。（"+esc(err.message)+"）",true);
+ });
+}
+
+$("btnPayPal").addEventListener("click",function(){startPay("paypal")});
+$("btnStripe").addEventListener("click",function(){startPay("stripe")});
+$("btnPayCancel").addEventListener("click",function(){
+ hide("payBox");show("checkoutBox");
+ $("btnSubmit").disabled=!read().length;
+});
+
+/* ---------- 支付完成后回跳 ---------- */
+function showDone(orderNo,paid,amount){
+ $("doneId").textContent=orderNo;
+ var b=$("doneBadge");
+ if(paid){setBadge(b,"paid")}else{b.className="badge";b.textContent="UNPAID 未支付"}
+ $("doneTitle").textContent=paid
+  ?"Payment received — thank you 已收到付款，感谢惠顾"
+  :"Thank you — your order has been submitted 订单已提交";
+ $("doneText").innerHTML=paid
+  ?"We have received your payment of "+money(amount)+". Your order is now being processed.<br>我们已收到您的付款 "+money(amount)+"，订单正在处理中。"
+  :"Our team will confirm availability, shipping and the final wholesale total, then contact you.<br>我们会尽快确认并与您联系。";
+ hide("checkoutBox");hide("payBox");show("doneBox");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* 同步 Firestore 里的支付状态，方便客户在「我的订单」看到 */
+function syncFirestore(orderNo,status){
+ try{
+  if(!window.MIA_DB)return;
+  window.MIA_DB.collection("orders").where("orderNo","==",orderNo).limit(1).get().then(function(snap){
+   if(!snap.empty){snap.docs[0].ref.update({status:status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){})}
+  }).catch(function(){});
+ }catch(e){}
+}
+
+function handleReturn(){
+ var q=new URLSearchParams(location.search);
+ var orderNo=q.get("order_no")||"";
+ var isPayPal=q.get("paypal")==="1",isStripe=q.get("stripe")==="1",isCancel=q.get("cancel")==="1";
+ if(!orderNo){return false}
+
+ if(isCancel){
+  // 客户在支付页点了取消：回到订单页，购物车保留，可重新发起
+  api("/orders/"+encodeURIComponent(orderNo),"GET").then(function(d){
+   if(d&&d.found){openPayBox(orderNo,d.total_amount)}
+   else{hide("payBox");show("checkoutBox")}
+  }).catch(function(){hide("payBox");show("checkoutBox")});
+  payStatus("Payment was cancelled. You can try again. 支付已取消，可重新发起。",true);
+  return true;
+ }
+
+ if(isPayPal){
+  var token=q.get("token")||q.get("paypal_order_id")||"";
+  if(!token){showDone(orderNo,false,0);return true}
+  hide("checkoutBox");hide("payBox");show("doneBox");
+  $("doneId").textContent=orderNo;
+  $("doneTitle").textContent="Confirming your payment… 正在确认付款…";
+  api("/pay/paypal/capture","POST",{order_no:orderNo,paypal_order_id:token}).then(function(d){
+   clearCart();
+   showDone(orderNo,true,(d.captured&&d.captured.amount)||0);
+   syncFirestore(orderNo,"paid");
+  }).catch(function(err){
+   // 捕获失败也查一次状态：可能已被回调写成功
+   api("/orders/"+encodeURIComponent(orderNo),"GET").then(function(d){
+    if(d&&d.pay_status==="paid"){clearCart();showDone(orderNo,true,d.paid_amount);syncFirestore(orderNo,"paid")}
+    else{showDone(orderNo,false,0);$("doneText").textContent="Payment could not be confirmed. Our team will contact you. 付款未能确认，我们的团队会与您联系。（"+esc(err.message)+"）"}
+   }).catch(function(){showDone(orderNo,false,0)});
+  });
+  return true;
+ }
+
+ if(isStripe){
+  // Stripe 靠回调改状态，这里轮询几次等回调到达
+  hide("checkoutBox");hide("payBox");show("doneBox");
+  $("doneId").textContent=orderNo;
+  $("doneTitle").textContent="Confirming your payment… 正在确认付款…";
+  var tries=0;
+  (function poll(){
+   tries++;
+   api("/orders/"+encodeURIComponent(orderNo),"GET").then(function(d){
+    if(d&&d.pay_status==="paid"){clearCart();showDone(orderNo,true,d.paid_amount);syncFirestore(orderNo,"paid");return}
+    if(tries<8){setTimeout(poll,1500);return}
+    showDone(orderNo,false,0);
+    $("doneText").textContent="Payment is still being confirmed. We will email you once it clears. 付款仍在确认中，到账后会邮件通知您。";
+   }).catch(function(){
+    if(tries<8){setTimeout(poll,1500);return}
+    showDone(orderNo,false,0);
+   });
+  })();
+  return true;
+ }
+ return false;
+}
+
+/* ---------- 初始化 ---------- */
 window.MIA_AUTH_READY.then(function(user){
  if(!user){location.replace(window.MIA_LOGIN_URL());return;}
  var form=$("checkoutForm"),p=window.MIA_PROFILE||{};
@@ -112,6 +315,17 @@ window.MIA_AUTH_READY.then(function(user){
  if(!form.country.value)form.country.value=p.country||"";
  if(!form.phone.value)form.phone.value=p.phone||"";
  renderSummary();
+ // 支付回跳优先处理，此时不能再让客户重复提交
+ if(handleReturn())return;
+ // 查询网关是否就绪，没配好就不显示「下一步支付」的承诺
+ api("/pay/config","GET").then(function(d){
+  if(!d||(!d.paypal&&!d.stripe)){
+   $("payHint").innerHTML="No payment is taken at this step. We will confirm availability, shipping and the final wholesale total, then contact you with a payment link.<br>此步骤不收款。我们会先确认库存、运费与最终金额，再发送付款链接。";
+  }else{
+   if(!d.paypal)$("btnPayPal").style.display="none";
+   if(!d.stripe)$("btnStripe").style.display="none";
+  }
+ }).catch(function(){});
 }).catch(function(err){
  $("formMsg").style.display="block";
  $("formMsg").textContent="Sign-in service unavailable: "+err.message;
@@ -123,40 +337,80 @@ $("checkoutForm").addEventListener("submit",function(e){
  var items=read();
  if(!items.length){alert("Your shopping bag is empty.");return;}
  btn.disabled=true;msg.style.display="none";
+ msg.style.color="#a33";
+
+ var orderNo=genOrderNo();
+ var orderItems=buildItems(items);
+ var subtotal=+items.reduce(function(s,x){return s+(Number(x.price)||0)*(Number(x.qty)||0)},0).toFixed(2);
+ var customer={
+  name:form.name.value.trim(),
+  company:form.company.value.trim(),
+  country:form.country.value.trim(),
+  phone:form.phone.value.trim(),
+  address:form.address.value.trim()
+ };
+ var notes=form.notes.value.trim();
+
  var order={
+  orderNo:orderNo,
   uid:window.MIA_USER.uid,
   email:window.MIA_USER.email||"",
-  customer:{
-   name:form.name.value.trim(),
-   company:form.company.value.trim(),
-   country:form.country.value.trim(),
-   phone:form.phone.value.trim(),
-   address:form.address.value.trim()
-  },
-  items:items.map(function(x){
-   var unitPrice=Number(x.price)||0,qty=Number(x.qty)||0;
-   return {sku:x.sku||"",name:x.name||"",options:Array.isArray(x.options)?x.options:[],unit:x.unit||"pc",qty:qty,unitPrice:unitPrice,lineTotal:+(unitPrice*qty).toFixed(2),image:x.image||"",url:x.url||""};
-  }),
-  subtotal:+items.reduce(function(s,x){return s+(Number(x.price)||0)*(Number(x.qty)||0)},0).toFixed(2),
+  customer:customer,
+  items:orderItems,
+  subtotal:subtotal,
   confirmedTotal:null,
   currency:"USD",
   status:"pending",
-  notes:form.notes.value.trim(),
+  notes:notes,
   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
  };
- window.MIA_DB.collection("orders").add(order).then(function(ref){
-  localStorage.removeItem(KEY);
-  window.dispatchEvent(new Event("storage"));
-  if(window.MIA_DB&&window.MIA_USER){window.MIA_DB.collection("carts").doc(window.MIA_USER.uid).set({items:[],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){});}
-  $("checkoutBox").hidden=true;
-  $("doneId").textContent=ref.id;
-  $("doneBox").hidden=false;
-  window.scrollTo({top:0,behavior:"smooth"});
- }).catch(function(err){
-  msg.style.display="block";
-  msg.textContent="Could not submit the order: "+(err.message||err);
+
+ function fail(text){
   btn.disabled=false;
+  msg.style.display="block";
+  msg.textContent=text;
+ }
+
+ // 1) 先同步到智能体平台，平台立刻能看到这笔未支付订单
+ var syncPlatform=api("/orders","POST",{
+  order_no:orderNo,
+  site_uid:window.MIA_USER.uid,
+  customer:{
+   email:window.MIA_USER.email||"",
+   name:customer.name,
+   company:customer.company,
+   country:customer.country,
+   phone:customer.phone,
+   address:customer.address
+  },
+  items:orderItems,
+  currency:"USD",
+  notes:notes
+ });
+
+ // 2) 同时写入网站自己的订单库，两者互不阻塞
+ var saveSite=window.MIA_DB.collection("orders").add(order);
+
+ Promise.all([syncPlatform,saveSite]).then(function(res){
+  pending.docRef=res[1];
+  // 平台没同步成功也不阻断下单：网站订单仍然成立，平台侧可人工补录
+  if(!res[0]||res[0].ok===false){
+   console.warn("platform sync failed",res[0]);
+  }
+  return api("/pay/config","GET").then(function(cfg){
+   if(cfg&&(cfg.paypal||cfg.stripe)){
+    openPayBox(orderNo,subtotal);
+   }else{
+    clearCart();
+    showDone(orderNo,false,0);
+   }
+  }).catch(function(){
+   clearCart();
+   showDone(orderNo,false,0);
+  });
+ }).catch(function(err){
+  fail("Could not submit the order: "+(err.message||err));
  });
 });
 })();
@@ -168,15 +422,13 @@ $("checkoutForm").addEventListener("submit",function(e){
     var v="en";
     try{v=localStorage.getItem("mia_lingerie_lang")||"en";}catch(e){}
     if(v!=="zh")v="en";
-    document.querySelectorAll(".back[data-en]").forEach(function(el){
+    document.querySelectorAll("[data-en]").forEach(function(el){
       el.textContent=el.getAttribute("data-"+v);
     });
   }
   applyLang();
-  document.addEventListener("click",function(e){
-    if(e.target&&e.target.closest&&e.target.closest("#miaLang"))setTimeout(applyLang,0);
-  });
   window.addEventListener("storage",applyLang);
+  document.addEventListener("mia:langchange",applyLang);
 })();
 </script>
 </body>
