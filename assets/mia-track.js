@@ -14,8 +14,9 @@
   if (window.__MIA_TRACK__) return
   window.__MIA_TRACK__ = true
 
-  var ENDPOINT = 'https://trade-agent-hub-06318.app.workbuddy.host/.cloud/database/rest/v1'
-  var KEY = 'wbpk_B01K0miuucf05tHTyOE86g_8w1BOt5C3lZt9a0bwixKh0ATzuBrId8w'
+  var ENDPOINT = 'https://mia-track-relay.app.workbuddy.host'
+  // 平台网关要求带 sharecode，缺了会返回「链接不完整」
+  var SHARE = '?sharecode=3BIWPBE6LL'
 
   var VID = 'mia_vid_v1'
   var GEO = 'mia_geo_v1'
@@ -46,13 +47,11 @@
 
   function post(table, row) {
     try {
-      return fetch(ENDPOINT + '/' + table, {
+      // 发给中转服务（平台数据库不允许跨域直连，必须经过中转）
+      // 失败一律静默：统计绝不能影响客人看货
+      return fetch(ENDPOINT + '/' + table + SHARE, {
         method: 'POST',
-        headers: {
-          'x-wb-webapp-access-key': KEY,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(row),
         keepalive: true,
       }).catch(function () {})
