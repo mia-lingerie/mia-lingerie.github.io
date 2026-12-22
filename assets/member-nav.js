@@ -29,4 +29,7 @@ authLoader.setAttribute("data-mia-firebase-loader","1");
 document.head.appendChild(authLoader);
 }
 
+
+/* 官网埋点：访问统计 + 询盘留资回传 */
+(function(){var s=document.createElement("script");s.src=root+"assets/mia-track.js";s.async=true;document.head.appendChild(s)})();
 })();
