@@ -55,6 +55,8 @@
     }
     if (country === "CN") {
       add("new-year",iso(year,1,1),iso(year,1,3),"新年快乐","A NEW YEAR, A NEW BEGINNING","new-year",3);
+      /* Global retail season: Christmas should display for CN visitors too. */
+      add("christmas",iso(year,12,24),iso(year,12,26),"Merry Christmas","A SEASON OF SPARKLE AND ELEGANCE","christmas",7);
       var cn = {
         2026: [
           ["spring-festival","2026-02-15","2026-02-23","新春快乐","A CELEBRATION OF NEW BEGINNINGS","lunar-new-year",5],
