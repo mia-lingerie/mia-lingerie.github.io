@@ -1,0 +1,40 @@
+name: Validate holiday atmosphere module
+
+on:
+  push:
+    branches:
+      - feature/smart-holiday-atmosphere
+    paths:
+      - "assets/holiday-atmosphere.js"
+      - "assets/holiday-atmosphere.css"
+      - "assets/member-nav.js"
+      - ".github/workflows/holiday-atmosphere-check.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "assets/holiday-atmosphere.js"
+      - "assets/holiday-atmosphere.css"
+      - "assets/member-nav.js"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/holiday-atmosphere.js
+          node --check assets/member-nav.js
+      - name: Verify shared asset wiring
+        run: |
+          grep -q 'assets/holiday-atmosphere.css' assets/member-nav.js
+          grep -q 'assets/holiday-atmosphere.js' assets/member-nav.js
+          grep -q 'prefers-reduced-motion' assets/holiday-atmosphere.css
+          grep -q 'mia-holiday-preview' assets/holiday-atmosphere.js

@@ -32,4 +32,20 @@ document.head.appendChild(authLoader);
 
 /* 官网埋点：访问统计 + 询盘留资回传 */
 (function(){var s=document.createElement("script");s.src=root+"assets/mia-track.js";s.async=true;document.head.appendChild(s)})();
+
+/* MIA Smart Holiday Atmosphere loader — shared by catalogue, product, cart and account pages. */
+(function(){
+  var root=location.pathname.indexOf("/p/")===0?"../":"";
+  var css=document.createElement("link");
+  css.rel="stylesheet";
+  css.href=root+"assets/holiday-atmosphere.css";
+  css.setAttribute("data-mia-holiday-css","1");
+  document.head.appendChild(css);
+  var js=document.createElement("script");
+  js.src=root+"assets/holiday-atmosphere.js";
+  js.defer=true;
+  js.setAttribute("data-mia-holiday-js","1");
+  document.head.appendChild(js);
+})();
+
 })();
