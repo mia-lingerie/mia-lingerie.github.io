@@ -1,15 +1,28 @@
-/* MIA LINGERIE — Smart Holiday Atmosphere: restrained luxury accents */
-:root { --mia-holiday-accent:#b69a70; }
+/* MIA LINGERIE — Premium seasonal atmosphere */
+:root { --mia-holiday-accent:#d8bf91; }
 .mia-holiday-banner {
-  position:relative; z-index:11; min-height:58px; padding:10px 18px;
-  display:flex; align-items:center; justify-content:center; gap:22px;
-  text-align:center; color:#f8f3ea; background:linear-gradient(105deg,#211d19,#4a3b31 52%,#211d19);
-  border-bottom:1px solid rgba(214,189,147,.55); overflow:hidden;
+  position:relative; z-index:11; min-height:76px; padding:13px 22px;
+  display:flex; align-items:center; justify-content:center; gap:28px;
+  text-align:center; color:#fbf6ed;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(224,196,145,.16),transparent 62%),
+    linear-gradient(105deg,#10271f,#28523e 48%,#10271f);
+  border-top:1px solid rgba(220,192,145,.72);
+  border-bottom:1px solid rgba(220,192,145,.72);
+  box-shadow:0 5px 20px rgba(18,34,27,.16),inset 0 1px rgba(255,255,255,.08);
+  overflow:hidden;
 }
-.mia-holiday-copy { display:flex; flex-direction:column; gap:4px; align-items:center; }
-.mia-holiday-copy strong { font:20px Georgia,serif; letter-spacing:1.4px; }
-.mia-holiday-copy small { font:9px Arial,sans-serif; letter-spacing:2.4px; color:#d9c6a7; }
-.mia-holiday-mark { color:#d9c29b; font-size:18px; opacity:.85; }
+.mia-holiday-banner:before,.mia-holiday-banner:after {
+  position:absolute; top:50%; transform:translateY(-50%);
+  color:#e5d0a7; opacity:.88; font:20px Georgia,serif; letter-spacing:9px;
+  pointer-events:none; white-space:nowrap;
+}
+.mia-holiday-banner:before { content:"✧  ❄  ✦"; left:clamp(12px,6vw,90px); }
+.mia-holiday-banner:after { content:"✦  ❄  ✧"; right:clamp(12px,6vw,90px); }
+.mia-holiday-copy { display:flex; flex-direction:column; gap:5px; align-items:center; position:relative; z-index:1; }
+.mia-holiday-copy strong { font:clamp(21px,2.2vw,27px) Georgia,serif; letter-spacing:2px; text-shadow:0 1px 12px rgba(235,211,166,.2); }
+.mia-holiday-copy small { font:9px Arial,sans-serif; letter-spacing:3px; color:#e5d4b6; }
+.mia-holiday-mark { color:#e5d0a7; font-size:23px; opacity:.95; text-shadow:0 0 14px rgba(230,207,164,.42); }
 html[data-mia-holiday="lunar-new-year"] .mia-holiday-banner,
 html[data-mia-holiday="national"] .mia-holiday-banner { background:linear-gradient(105deg,#3a1015,#7a2027 50%,#3a1015); }
 html[data-mia-holiday="lunar-new-year"] .mia-holiday-mark { color:#f0d59a; }
@@ -21,22 +34,62 @@ html[data-mia-holiday="patriotic"] .mia-holiday-banner { background:linear-gradi
 html[data-mia-holiday="autumn"] .mia-holiday-banner { background:linear-gradient(105deg,#49301f,#806044 50%,#49301f); }
 html[data-mia-holiday="halloween"] .mia-holiday-banner { background:linear-gradient(105deg,#211d19,#59351f 50%,#211d19); }
 html[data-mia-holiday="black-friday"] .mia-holiday-banner { background:linear-gradient(105deg,#171717,#514535 50%,#171717); }
-html[data-mia-holiday="christmas"] .mia-holiday-banner { background:linear-gradient(105deg,#17352b,#3e654f 50%,#17352b); }
 html[data-mia-holiday="new-year"] .mia-holiday-banner { background:linear-gradient(105deg,#24212b,#66553d 50%,#24212b); }
 html[data-mia-holiday] header { border-bottom-color:rgba(182,154,112,.55); }
-html[data-mia-holiday] .hero { position:relative; }
+html[data-mia-holiday="christmas"] header { box-shadow:0 3px 18px rgba(28,67,49,.08); }
+html[data-mia-holiday] .hero { position:relative; overflow:hidden; isolation:isolate; }
+html[data-mia-holiday="christmas"] .hero {
+  background-color:#142b22;
+  background-image:
+    radial-gradient(ellipse at 82% 22%,rgba(190,157,101,.25),transparent 29%),
+    radial-gradient(ellipse at 92% 88%,rgba(91,137,103,.42),transparent 34%),
+    linear-gradient(110deg,#13271f 0%,#244a38 55%,#13271f 100%);
+  border-top:1px solid rgba(220,192,145,.3);
+  border-bottom:1px solid rgba(220,192,145,.48);
+}
+html[data-mia-holiday="christmas"] .hero:before {
+  content:"✦";
+  position:absolute; right:13%; top:24px;
+  color:#e5d0a7; opacity:.9; font:clamp(50px,8vw,108px) Georgia,serif;
+  text-shadow:0 0 30px rgba(226,202,156,.45);
+  pointer-events:none;
+}
+html[data-mia-holiday="christmas"] .hero:after {
+  content:"❄     ✧     ❄";
+  position:absolute; right:7%; bottom:24px;
+  color:rgba(239,225,201,.72); font:clamp(17px,2vw,25px) Georgia,serif;
+  letter-spacing:13px; pointer-events:none;
+}
+html[data-mia-holiday="christmas"] .hero .eyebrow { color:#e5d0a7; letter-spacing:3px; }
+html[data-mia-holiday="christmas"] .hero .btn {
+  background:#d8bf91; border-color:#d8bf91; color:#17271f;
+  box-shadow:0 5px 22px rgba(0,0,0,.2);
+}
 html[data-mia-holiday="lunar-new-year"] .hero { background-image:radial-gradient(ellipse at 85% 15%,rgba(190,132,74,.25),transparent 38%),linear-gradient(110deg,#211d19,#514438); }
 html[data-mia-holiday="romance"] .hero { background-image:radial-gradient(ellipse at 85% 15%,rgba(190,120,145,.25),transparent 40%),linear-gradient(110deg,#211d19,#514438); }
-html[data-mia-holiday="christmas"] .hero { background-image:radial-gradient(ellipse at 85% 15%,rgba(113,165,126,.24),transparent 40%),linear-gradient(110deg,#211d19,#514438); }
 html[data-mia-holiday="patriotic"] .hero { background-image:radial-gradient(ellipse at 85% 15%,rgba(105,137,190,.22),transparent 40%),linear-gradient(110deg,#211d19,#514438); }
-.mia-holiday-particles { position:fixed; inset:0; z-index:9; pointer-events:none; overflow:hidden; opacity:.32;
-  background-image:radial-gradient(2px 2px at 8% 22%,#e6d2ac 50%,transparent 100%),radial-gradient(1.5px 1.5px at 77% 16%,#fff 50%,transparent 100%),radial-gradient(2px 2px at 91% 64%,#d7bd91 50%,transparent 100%),radial-gradient(1px 1px at 33% 78%,#fff 50%,transparent 100%);
-  animation:miaHolidayGlow 8s ease-in-out infinite alternate;
+.mia-holiday-particles {
+  position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden;
+  opacity:.48; mix-blend-mode:screen;
+  background-image:
+    radial-gradient(3px 3px at 8% 12%,rgba(255,250,239,.95) 50%,transparent 100%),
+    radial-gradient(2px 2px at 23% 37%,rgba(229,210,175,.9) 50%,transparent 100%),
+    radial-gradient(3px 3px at 48% 8%,rgba(255,255,255,.9) 50%,transparent 100%),
+    radial-gradient(2px 2px at 67% 29%,rgba(240,229,209,.9) 50%,transparent 100%),
+    radial-gradient(3px 3px at 86% 17%,rgba(255,255,255,.9) 50%,transparent 100%),
+    radial-gradient(2px 2px at 94% 62%,rgba(229,210,175,.9) 50%,transparent 100%);
+  background-size:320px 360px;
+  animation:miaHolidaySnow 18s linear infinite;
 }
-@keyframes miaHolidayGlow { from { opacity:.12; } to { opacity:.38; } }
-@media(max-width:600px) {
-  .mia-holiday-banner { min-height:52px; gap:12px; padding:9px 10px; }
-  .mia-holiday-copy strong { font-size:17px; }
-  .mia-holiday-copy small { font-size:8px; letter-spacing:1.4px; }
+@keyframes miaHolidaySnow { from { background-position:0 -360px; } to { background-position:0 720px; } }
+@media(max-width:700px) {
+  .mia-holiday-banner { min-height:66px; gap:10px; padding:10px 12px; }
+  .mia-holiday-banner:before { left:8px; font-size:13px; letter-spacing:2px; }
+  .mia-holiday-banner:after { right:8px; font-size:13px; letter-spacing:2px; }
+  .mia-holiday-copy strong { font-size:19px; letter-spacing:1px; }
+  .mia-holiday-copy small { font-size:7px; letter-spacing:1.4px; }
+  .mia-holiday-mark { font-size:17px; }
+  html[data-mia-holiday="christmas"] .hero:before { right:8%; top:14px; opacity:.45; }
+  html[data-mia-holiday="christmas"] .hero:after { right:5%; bottom:10px; letter-spacing:5px; opacity:.55; }
 }
-@media(prefers-reduced-motion:reduce) { .mia-holiday-particles { display:none; } }
+@media(prefers-reduced-motion:reduce) { .mia-holiday-particles { display:none; animation:none; } }
