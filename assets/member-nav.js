@@ -38,7 +38,7 @@ document.head.appendChild(authLoader);
   var root=location.pathname.indexOf("/p/")===0?"../":"";
   var css=document.createElement("link");
   css.rel="stylesheet";
-  css.href=root+"assets/holiday-atmosphere.css?v=20261224-2";
+  css.href=root+"assets/holiday-atmosphere.css?v=20261224-3";
   css.setAttribute("data-mia-holiday-css","1");
   document.head.appendChild(css);
   var js=document.createElement("script");
