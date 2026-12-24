@@ -19,8 +19,13 @@
     var isUSTimezone = /^America\//.test(tz);
     var isChinaTimezone = tz === "Asia/Shanghai" || tz === "Asia/Chongqing" || tz === "Asia/Urumqi";
     var isUSLocale = langs.some(function (x) { return /(^|-)en-us($|-)/.test(x) || /(^|-)us($|-)/.test(x); });
-    if (isChinaTimezone || isChinaLocale) return "CN";
-    if (isUSTimezone || isUSLocale) return "US";
+    if (isChinaTimezone) return "CN";
+    if (isUSTimezone) return "US";
+    /* A recognized non-China/non-US time zone takes precedence over language.
+       This avoids treating English-language visitors in Singapore/Europe as US visitors. */
+    if (tz) return "GLOBAL";
+    if (isChinaLocale) return "CN";
+    if (isUSLocale) return "US";
     return "GLOBAL";
   }
 
@@ -52,7 +57,7 @@
       add("new-year",iso(year,1,1),iso(year,1,3),"新年快乐","A NEW YEAR, A NEW BEGINNING","new-year",3);
       var cn = {
         2026: [
-          ["spring-festival","2026-02-16","2026-02-23","新春快乐","A CELEBRATION OF NEW BEGINNINGS","lunar-new-year",5],
+          ["spring-festival","2026-02-15","2026-02-23","新春快乐","A CELEBRATION OF NEW BEGINNINGS","lunar-new-year",5],
           ["qingming","2026-04-04","2026-04-06","清明安康","A MOMENT OF PEACE AND RENEWAL","spring",2],
           ["labour","2026-05-01","2026-05-05","五一快乐","CELEBRATE THE SEASON","spring",3],
           ["dragon-boat","2026-06-19","2026-06-19","端午安康","A TIMELESS CHINESE TRADITION","jade",3],
