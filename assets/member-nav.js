@@ -42,7 +42,7 @@ document.head.appendChild(authLoader);
   css.setAttribute("data-mia-holiday-css","1");
   document.head.appendChild(css);
   var js=document.createElement("script");
-  js.src=root+"assets/holiday-atmosphere.js?v=20261224-2";
+  js.src=root+"assets/holiday-atmosphere.js?v=20261224-3";
   js.defer=true;
   js.setAttribute("data-mia-holiday-js","1");
   document.head.appendChild(js);
