@@ -91,6 +91,9 @@
       add("christmas",iso(year,12,24),iso(year,12,26),"Merry Christmas","A SEASON OF SPARKLE AND ELEGANCE","christmas",7);
     } else {
       add("new-year",iso(year,1,1),iso(year,1,1),"Happy New Year","A BEAUTIFUL START TO THE YEAR","new-year",3);
+      /* Christmas is a widely recognized global retail season. Keep a Christmas fallback
+         so visitors whose browser timezone cannot identify their country still see it. */
+      add("christmas",iso(year,12,24),iso(year,12,26),"Merry Christmas","A SEASON OF SPARKLE AND ELEGANCE","christmas",7);
     }
     return events;
   }
