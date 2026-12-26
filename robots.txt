@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /catalog-manager.html
 
-Sitemap: https://mia-lingerie.github.io/sitemap.xml
+Sitemap: https://miaglobalselect.com/sitemap.xml
