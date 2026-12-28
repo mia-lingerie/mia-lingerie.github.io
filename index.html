@@ -129,7 +129,7 @@ height="0" width="0" style="display:none;visibility:hidden">
 <div class="top">MIA GLOBAL SELECT · 米娅环球精选 · WORLDWIDE COLLECTION</div>
 <header><div class="nav">
 <a class="logo" href="index.html">MIA GLOBAL SELECT<small>米娅环球精选 · GLOBAL COLLECTION</small></a>
-<nav class="navlinks"><a href="index.html">HOME</a><a href="#categories">COLLECTIONS</a><a href="#catalog">PRODUCTS</a><a href="all-products.html">ALL PRODUCTS</a></nav>
+<nav class="navlinks"><a href="index.html">HOME</a><a href="#categories">COLLECTIONS</a><a href="c-new-arrivals-2026.html">NEW ARRIVALS</a><a href="#catalog">PRODUCTS</a><a href="all-products.html">ALL PRODUCTS</a></nav>
 </div></header>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">MIA GLOBAL SELECT · 米娅环球精选 · 2026 COLLECTION</div><h1>Elegance in Every Detail</h1><p>Discover our lingerie collections, explore product photos, compare wholesale tiers and review available colours and sizes. Select a product to view its full details.</p><a class="btn" href="#catalog">EXPLORE PRODUCTS</a></div></section>
 <main class="wrap">
@@ -139,7 +139,7 @@ height="0" width="0" style="display:none;visibility:hidden">
 <div class="grid" id="productGrid"></div><div class="pagination" id="pagination"></div></section>
 <nav class="seolinks" aria-label="Browse collections">
 <div class="seolinks-title">Browse by collection</div>
-<a class="seolink" href="c-best-sellers.html">Best Sellers <span>(201)</span></a><a class="seolink" href="c-bodysuits.html">Bodysuits <span>(12)</span></a><a class="seolink" href="c-collection-2023.html">Collection 2023 <span>(36)</span></a><a class="seolink" href="c-collection-2024.html">Collection 2024 <span>(18)</span></a><a class="seolink" href="c-collection-2025.html">Collection 2025 <span>(8)</span></a><a class="seolink" href="c-panties.html">Panties <span>(130)</span></a>
+<a class="seolink" href="c-best-sellers.html">Best Sellers <span>(201)</span></a><a class="seolink" href="c-bodysuits.html">Bodysuits <span>(12)</span></a><a class="seolink" href="c-collection-2023.html">Collection 2023 <span>(36)</span></a><a class="seolink" href="c-collection-2024.html">Collection 2024 <span>(18)</span></a><a class="seolink" href="c-collection-2025.html">Collection 2025 <span>(8)</span></a><a class="seolink" href="c-new-arrivals-2026.html">New Arrivals 2026 <span>(9)</span></a><a class="seolink" href="c-panties.html">Panties <span>(130)</span></a>
 <a class="seolink" href="all-products.html">All products <span>(468)</span></a>
 </nav>
 </main>
@@ -205,7 +205,7 @@ function render(){
  else $("productGrid").innerHTML=slice.map(p=>{
   const imgs=imagesFor(p),src=imgs[0],tier=(p.wholesaleTiersUSD||[])[0],retail=p.retailPriceUSD;
   const image=src?'<img class="card-img" loading="lazy" src="'+esc(src)+'" alt="'+esc(p.sku)+'">':'<div class="placeholder">MIA GLOBAL SELECT</div>';
-  return '<article class="card"><a href="p/'+slugOf(p.id)+'.html">'+image+'</a><div class="card-body"><div class="sku">SKU · '+esc(p.sku)+'</div><h3>'+esc((p.name&&p.name.en)||p.sku)+'</h3><div class="meta">'+esc(p.collection||"")+' · '+esc(p.productType||p.unit||"")+'</div><div class="price">'+(tier?'Wholesale from '+money(tier.priceUSD):'Price on enquiry')+'<small>Retail reference: '+money(retail)+'</small></div><a class="btn dark" href="p/'+slugOf(p.id)+'.html">VIEW DETAILS</a></div></article>';
+  return '<article class="card"><a href="p/'+slugOf(p.id)+'.html">'+image+'</a><div class="card-body"><div class="sku">SKU · '+esc(p.sku)+'</div><h3>'+esc((p.name&&p.name.en)||p.sku)+'</h3><div class="meta">'+esc(p.collection||"")+' · '+esc(p.productType||p.unit||"")+'</div><div class="price">'+(tier?'Wholesale from '+money(tier.priceUSD):'Price on enquiry')+'<small>'+(p.retailPricingOverride==="catalog-price-no-2.5x"?"Catalog price (no 2.5× markup): ":"Retail reference: ")+money(retail)+'</small></div><a class="btn dark" href="p/'+slugOf(p.id)+'.html">VIEW DETAILS</a></div></article>';
  }).join("");
  $("pagination").innerHTML=pages>1?'<button data-page="prev" '+(page===1?'disabled':'')+'>PREVIOUS</button>'+Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-page)<=1).map(n=>'<button data-page="'+n+'" class="'+(page===n?'active':'')+'">'+n+'</button>').join("")+'<button data-page="next" '+(page===pages?'disabled':'')+'>NEXT</button>':'';
  renderCategories();

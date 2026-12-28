@@ -15,7 +15,7 @@
     {
       "id": "03_NEW_ARRIVALS",
       "path": "images/03_NEW_ARRIVALS",
-      "imageCount": 0
+      "imageCount": 43
     },
     {
       "id": "04_Bodysuit",
@@ -3507,13 +3507,13 @@
     "w5626__new-arrivals-2026__p9__30": {
       "sku": "W5626",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_05.png"
+        "images/03_NEW_ARRIVALS/W5626_01.png",
+        "images/03_NEW_ARRIVALS/W5626_02.png",
+        "images/03_NEW_ARRIVALS/W5626_03.png",
+        "images/03_NEW_ARRIVALS/W5626_04.png",
+        "images/03_NEW_ARRIVALS/W5626_05.png"
       ]
     },
     "w5629__new-arrivals-2026__p10__31": {
@@ -6665,95 +6665,95 @@
     "w5639__new-arrivals-2026": {
       "sku": "W5639",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_05.png"
+        "images/03_NEW_ARRIVALS/W5639_01.png",
+        "images/03_NEW_ARRIVALS/W5639_02.png",
+        "images/03_NEW_ARRIVALS/W5639_03.png",
+        "images/03_NEW_ARRIVALS/W5639_04.png",
+        "images/03_NEW_ARRIVALS/W5639_05.png"
       ]
     },
     "w5667__new-arrivals-2026": {
       "sku": "W5667",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_04.png"
+        "images/03_NEW_ARRIVALS/W5667_01.png",
+        "images/03_NEW_ARRIVALS/W5667_02.png",
+        "images/03_NEW_ARRIVALS/W5667_03.png",
+        "images/03_NEW_ARRIVALS/W5667_04.png"
       ]
     },
     "w6053__new-arrivals-2026": {
       "sku": "W6053",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_05.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_06.png"
+        "images/03_NEW_ARRIVALS/W6053_01.png",
+        "images/03_NEW_ARRIVALS/W6053_02.png",
+        "images/03_NEW_ARRIVALS/W6053_03.png",
+        "images/03_NEW_ARRIVALS/W6053_04.png",
+        "images/03_NEW_ARRIVALS/W6053_05.png",
+        "images/03_NEW_ARRIVALS/W6053_06.png"
       ]
     },
     "w6054__new-arrivals-2026": {
       "sku": "W6054",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_04.png"
+        "images/03_NEW_ARRIVALS/W6054_01.png",
+        "images/03_NEW_ARRIVALS/W6054_02.png",
+        "images/03_NEW_ARRIVALS/W6054_03.png",
+        "images/03_NEW_ARRIVALS/W6054_04.png"
       ]
     },
     "w6055__new-arrivals-2026": {
       "sku": "W6055",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_04.png"
+        "images/03_NEW_ARRIVALS/W6055_01.png",
+        "images/03_NEW_ARRIVALS/W6055_02.png",
+        "images/03_NEW_ARRIVALS/W6055_03.png",
+        "images/03_NEW_ARRIVALS/W6055_04.png"
       ]
     },
     "w92330__new-arrivals-2026": {
       "sku": "W92330",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_05.png"
+        "images/03_NEW_ARRIVALS/W92330_01.png",
+        "images/03_NEW_ARRIVALS/W92330_02.png",
+        "images/03_NEW_ARRIVALS/W92330_03.png",
+        "images/03_NEW_ARRIVALS/W92330_04.png",
+        "images/03_NEW_ARRIVALS/W92330_05.png"
       ]
     },
     "w9333__new-arrivals-2026": {
       "sku": "W9333",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W9333_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9333_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9333_03.png"
+        "images/03_NEW_ARRIVALS/W9333_01.png",
+        "images/03_NEW_ARRIVALS/W9333_02.png",
+        "images/03_NEW_ARRIVALS/W9333_03.png"
       ]
     },
     "w9337__new-arrivals-2026": {
       "sku": "W9337",
       "collection": "New Arrivals 2026",
-      "folder": "images/2026-Autumn-Winter-New-Arrivals",
+      "folder": "images/03_NEW_ARRIVALS",
       "images": [
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_05.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_06.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_07.png"
+        "images/03_NEW_ARRIVALS/W9337_01.png",
+        "images/03_NEW_ARRIVALS/W9337_02.png",
+        "images/03_NEW_ARRIVALS/W9337_03.png",
+        "images/03_NEW_ARRIVALS/W9337_04.png",
+        "images/03_NEW_ARRIVALS/W9337_05.png",
+        "images/03_NEW_ARRIVALS/W9337_06.png",
+        "images/03_NEW_ARRIVALS/W9337_07.png"
       ]
     }
   },

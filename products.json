@@ -13,7 +13,18 @@
   },
   "retailPricing": {
     "method": "first-wholesale-tier-multiplier",
-    "markupMultiplier": 2.5
+    "markupMultiplier": 2.5,
+    "exceptions": {
+      "W5626": "direct-cny-to-usd-no-2.5x",
+      "W5639": "direct-cny-to-usd-no-2.5x",
+      "W5667": "direct-cny-to-usd-no-2.5x",
+      "W6053": "direct-cny-to-usd-no-2.5x",
+      "W6054": "direct-cny-to-usd-no-2.5x",
+      "W6055": "direct-cny-to-usd-no-2.5x",
+      "W92330": "direct-cny-to-usd-no-2.5x",
+      "W9333": "direct-cny-to-usd-no-2.5x",
+      "W9337": "direct-cny-to-usd-no-2.5x"
+    }
   },
   "catalogAudit": {
     "catalogCoverStates649Styles": 649,
@@ -34614,35 +34625,43 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 20.25,
+          "priceUSD": 20.2,
           "unit": "set"
         },
         {
           "label": "Over 120",
-          "priceUSD": 19.87,
+          "priceUSD": 19.82,
           "unit": "set"
         },
         {
           "label": "Over 300",
-          "priceUSD": 19.5,
+          "priceUSD": 19.45,
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 50.61,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W5626_01.png",
+      "retailPriceUSD": 20.2,
+      "image": "images/03_NEW_ARRIVALS/W5626_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5626_05.png"
+        "images/03_NEW_ARRIVALS/W5626_01.png",
+        "images/03_NEW_ARRIVALS/W5626_02.png",
+        "images/03_NEW_ARRIVALS/W5626_03.png",
+        "images/03_NEW_ARRIVALS/W5626_04.png",
+        "images/03_NEW_ARRIVALS/W5626_05.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourcePage": 9,
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w5629__new-arrivals-2026__p10__31",
@@ -66091,34 +66110,42 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 20.25,
+          "priceUSD": 20.2,
           "unit": "set"
         },
         {
           "label": "Over 120",
-          "priceUSD": 19.87,
+          "priceUSD": 19.82,
           "unit": "set"
         },
         {
           "label": "Over 300",
-          "priceUSD": 19.5,
+          "priceUSD": 19.45,
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 50.61,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W5639_01.png",
+      "retailPriceUSD": 20.2,
+      "image": "images/03_NEW_ARRIVALS/W5639_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5639_05.png"
+        "images/03_NEW_ARRIVALS/W5639_01.png",
+        "images/03_NEW_ARRIVALS/W5639_02.png",
+        "images/03_NEW_ARRIVALS/W5639_03.png",
+        "images/03_NEW_ARRIVALS/W5639_04.png",
+        "images/03_NEW_ARRIVALS/W5639_05.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w5667__new-arrivals-2026",
@@ -66193,33 +66220,41 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 21.37,
+          "priceUSD": 21.32,
           "unit": "set"
         },
         {
           "label": "Over 120",
-          "priceUSD": 21,
+          "priceUSD": 20.94,
           "unit": "set"
         },
         {
           "label": "Over 300",
-          "priceUSD": 20.62,
+          "priceUSD": 20.57,
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 53.43,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W5667_01.png",
+      "retailPriceUSD": 21.32,
+      "image": "images/03_NEW_ARRIVALS/W5667_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W5667_04.png"
+        "images/03_NEW_ARRIVALS/W5667_01.png",
+        "images/03_NEW_ARRIVALS/W5667_02.png",
+        "images/03_NEW_ARRIVALS/W5667_03.png",
+        "images/03_NEW_ARRIVALS/W5667_04.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w6053__new-arrivals-2026",
@@ -66274,30 +66309,38 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 13.5,
+          "priceUSD": 13.46,
           "unit": "set"
         },
         {
           "label": "Up to 60",
-          "priceUSD": 10.5,
+          "priceUSD": 10.47,
           "unit": "pc"
         }
       ],
-      "retailPriceUSD": 33.74,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W6053_01.png",
+      "retailPriceUSD": 13.46,
+      "image": "images/03_NEW_ARRIVALS/W6053_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_05.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6053_06.png"
+        "images/03_NEW_ARRIVALS/W6053_01.png",
+        "images/03_NEW_ARRIVALS/W6053_02.png",
+        "images/03_NEW_ARRIVALS/W6053_03.png",
+        "images/03_NEW_ARRIVALS/W6053_04.png",
+        "images/03_NEW_ARRIVALS/W6053_05.png",
+        "images/03_NEW_ARRIVALS/W6053_06.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w6054__new-arrivals-2026",
@@ -66353,28 +66396,36 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 12.75,
+          "priceUSD": 12.72,
           "unit": "set"
         },
         {
           "label": "Up to 60",
-          "priceUSD": 9.75,
+          "priceUSD": 9.72,
           "unit": "pc"
         }
       ],
-      "retailPriceUSD": 31.87,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W6054_01.png",
+      "retailPriceUSD": 12.72,
+      "image": "images/03_NEW_ARRIVALS/W6054_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6054_04.png"
+        "images/03_NEW_ARRIVALS/W6054_01.png",
+        "images/03_NEW_ARRIVALS/W6054_02.png",
+        "images/03_NEW_ARRIVALS/W6054_03.png",
+        "images/03_NEW_ARRIVALS/W6054_04.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w6055__new-arrivals-2026",
@@ -66435,28 +66486,36 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 16.5,
+          "priceUSD": 16.46,
           "unit": "set"
         },
         {
           "label": "Up to 60",
-          "priceUSD": 13.12,
+          "priceUSD": 13.09,
           "unit": "pc"
         }
       ],
-      "retailPriceUSD": 41.24,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W6055_01.png",
+      "retailPriceUSD": 16.46,
+      "image": "images/03_NEW_ARRIVALS/W6055_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W6055_04.png"
+        "images/03_NEW_ARRIVALS/W6055_01.png",
+        "images/03_NEW_ARRIVALS/W6055_02.png",
+        "images/03_NEW_ARRIVALS/W6055_03.png",
+        "images/03_NEW_ARRIVALS/W6055_04.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w92330__new-arrivals-2026",
@@ -66531,34 +66590,42 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 15,
+          "priceUSD": 14.96,
           "unit": "set"
         },
         {
           "label": "Over 120",
-          "priceUSD": 14.62,
+          "priceUSD": 14.59,
           "unit": "set"
         },
         {
           "label": "Over 300",
-          "priceUSD": 14.25,
+          "priceUSD": 14.21,
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 37.49,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W92330_01.png",
+      "retailPriceUSD": 14.96,
+      "image": "images/03_NEW_ARRIVALS/W92330_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W92330_05.png"
+        "images/03_NEW_ARRIVALS/W92330_01.png",
+        "images/03_NEW_ARRIVALS/W92330_02.png",
+        "images/03_NEW_ARRIVALS/W92330_03.png",
+        "images/03_NEW_ARRIVALS/W92330_04.png",
+        "images/03_NEW_ARRIVALS/W92330_05.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w9333__new-arrivals-2026",
@@ -66640,32 +66707,40 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 17.62,
+          "priceUSD": 17.58,
           "unit": "set"
         },
         {
           "label": "Over 120",
-          "priceUSD": 17.25,
+          "priceUSD": 17.2,
           "unit": "set"
         },
         {
           "label": "Over 300",
-          "priceUSD": 16.87,
+          "priceUSD": 16.83,
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 44.05,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W9333_01.png",
+      "retailPriceUSD": 17.58,
+      "image": "images/03_NEW_ARRIVALS/W9333_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W9333_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9333_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9333_03.png"
+        "images/03_NEW_ARRIVALS/W9333_01.png",
+        "images/03_NEW_ARRIVALS/W9333_02.png",
+        "images/03_NEW_ARRIVALS/W9333_03.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     },
     {
       "id": "w9337__new-arrivals-2026",
@@ -66747,36 +66822,44 @@
       "wholesaleTiersUSD": [
         {
           "label": "Up to 60",
-          "priceUSD": 17.62,
+          "priceUSD": 17.58,
           "unit": "set"
         },
         {
           "label": "Over 120",
-          "priceUSD": 17.25,
+          "priceUSD": 17.2,
           "unit": "set"
         },
         {
           "label": "Over 300",
-          "priceUSD": 16.87,
+          "priceUSD": 16.83,
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 44.05,
-      "image": "images/2026-Autumn-Winter-New-Arrivals/W9337_01.png",
+      "retailPriceUSD": 17.58,
+      "image": "images/03_NEW_ARRIVALS/W9337_01.png",
       "gallery": [
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_01.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_02.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_03.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_04.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_05.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_06.png",
-        "images/2026-Autumn-Winter-New-Arrivals/W9337_07.png"
+        "images/03_NEW_ARRIVALS/W9337_01.png",
+        "images/03_NEW_ARRIVALS/W9337_02.png",
+        "images/03_NEW_ARRIVALS/W9337_03.png",
+        "images/03_NEW_ARRIVALS/W9337_04.png",
+        "images/03_NEW_ARRIVALS/W9337_05.png",
+        "images/03_NEW_ARRIVALS/W9337_06.png",
+        "images/03_NEW_ARRIVALS/W9337_07.png"
       ],
       "imageStatus": "matched-by-sku",
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false
+      "duplicateSku": false,
+      "retailPricingOverride": "catalog-price-no-2.5x",
+      "priceConversion": {
+        "from": "CNY",
+        "to": "USD",
+        "rate": 0.149601,
+        "asOf": "2026-12-28",
+        "source": "Wise mid-market"
+      }
     }
   ],
   "imageMappingAudit": {
