@@ -34545,7 +34545,7 @@
    "id": "w5626__new-arrivals-2026__p9__30",
    "sku": "W5626",
    "name": {
-    "en": "W5626 Lingerie Set",
+    "en": "W5626 Four-Piece Lingerie Set",
     "ms": "Set Pakaian Dalam W5626"
    },
    "collection": "New Arrivals 2026",
@@ -34570,7 +34570,7 @@
      "label": "UP TO 60",
      "options": [
       {
-       "priceCNY": 88,
+       "priceCNY": 135,
        "unit": "set"
       }
      ]
@@ -34579,7 +34579,7 @@
      "label": "OVER 120",
      "options": [
       {
-       "priceCNY": 86,
+       "priceCNY": 132.5,
        "unit": "set"
       }
      ]
@@ -34588,7 +34588,7 @@
      "label": "OVER 300",
      "options": [
       {
-       "priceCNY": 84,
+       "priceCNY": 130,
        "unit": "set"
       }
      ]
@@ -34597,50 +34597,51 @@
    "wholesaleTiersCNY": [
     {
      "label": "Up to 60",
-     "priceCNY": 88,
+     "priceCNY": 135,
      "unit": "set"
     },
     {
      "label": "Over 120",
-     "priceCNY": 86,
+     "priceCNY": 132.5,
      "unit": "set"
     },
     {
      "label": "Over 300",
-     "priceCNY": 84,
+     "priceCNY": 130,
      "unit": "set"
     }
    ],
    "wholesaleTiersUSD": [
     {
      "label": "Up to 60",
-     "priceUSD": 13.2,
+     "priceUSD": 20.25,
      "unit": "set"
     },
     {
      "label": "Over 120",
-     "priceUSD": 12.9,
+     "priceUSD": 19.87,
      "unit": "set"
     },
     {
      "label": "Over 300",
-     "priceUSD": 12.6,
+     "priceUSD": 19.5,
      "unit": "set"
     }
    ],
-   "retailPriceUSD": 32.99,
-   "image": "images/02_2026_NEW_COLLECTION/W5626_set_01.jpg",
+   "retailPriceUSD": 50.61,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W5626_01.png",
    "gallery": [
-    "images/02_2026_NEW_COLLECTION/W5626_set_01.jpg",
-    "images/02_2026_NEW_COLLECTION/W5626_set_02.jpg",
-    "images/02_2026_NEW_COLLECTION/W5626_set_03.jpg",
-    "images/02_2026_NEW_COLLECTION/W5626_set_04.jpg"
+    "images/2026-Autumn-Winter-New-Arrivals/W5626_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5626_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5626_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5626_04.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5626_05.png"
    ],
-   "imageStatus": "matched-by-sku-prefix",
+   "imageStatus": "matched-by-sku",
    "status": "published",
    "availability": "confirm-with-supplier",
    "sourcePage": 9,
-   "sourceCatalog": "Product Catalog 2026 - English Edition",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
    "duplicateSku": false
   },
   {
@@ -66013,6 +66014,768 @@
    "availability": "confirm-with-supplier",
    "sourcePage": 120,
    "sourceCatalog": "Product Catalog 2026 - English Edition",
+   "duplicateSku": false
+  },
+  {
+   "id": "w5639__new-arrivals-2026",
+   "sku": "W5639",
+   "name": {
+    "en": "W5639 Lingerie Set",
+    "ms": "Set Pakaian Dalam W5639"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "White",
+    "Brown",
+    "Black",
+    "Burgundy",
+    "Skin Tone",
+    "Gray"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL (EU sizing)"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 135,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 120",
+     "options": [
+      {
+       "priceCNY": 132.5,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 300",
+     "options": [
+      {
+       "priceCNY": 130,
+       "unit": "set"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 135,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceCNY": 132.5,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceCNY": 130,
+     "unit": "set"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 20.25,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceUSD": 19.87,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceUSD": 19.5,
+     "unit": "set"
+    }
+   ],
+   "retailPriceUSD": 50.61,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W5639_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W5639_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5639_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5639_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5639_04.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5639_05.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
+   "duplicateSku": false
+  },
+  {
+   "id": "w5667__new-arrivals-2026",
+   "sku": "W5667",
+   "name": {
+    "en": "W5667 Lingerie Set",
+    "ms": "Set Pakaian Dalam W5667"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "Black",
+    "White",
+    "Red",
+    "Brown"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL (EU sizing)"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 142.5,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 120",
+     "options": [
+      {
+       "priceCNY": 140,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 300",
+     "options": [
+      {
+       "priceCNY": 137.5,
+       "unit": "set"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 142.5,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceCNY": 140,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceCNY": 137.5,
+     "unit": "set"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 21.37,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceUSD": 21,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceUSD": 20.62,
+     "unit": "set"
+    }
+   ],
+   "retailPriceUSD": 53.43,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W5667_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W5667_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5667_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5667_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W5667_04.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
+   "duplicateSku": false
+  },
+  {
+   "id": "w6053__new-arrivals-2026",
+   "sku": "W6053",
+   "name": {
+    "en": "W6053 Lingerie Set",
+    "ms": "Set Pakaian Dalam W6053"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "Black",
+    "White",
+    "Pink"
+   ],
+   "sizes": [
+    "70B",
+    "75B",
+    "80B",
+    "85B"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 90,
+       "unit": "set"
+      },
+      {
+       "priceCNY": 70,
+       "unit": "pc"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 90,
+     "unit": "set"
+    },
+    {
+     "label": "Up to 60",
+     "priceCNY": 70,
+     "unit": "pc"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 13.5,
+     "unit": "set"
+    },
+    {
+     "label": "Up to 60",
+     "priceUSD": 10.5,
+     "unit": "pc"
+    }
+   ],
+   "retailPriceUSD": 33.74,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W6053_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W6053_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6053_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6053_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6053_04.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6053_05.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6053_06.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
+   "duplicateSku": false
+  },
+  {
+   "id": "w6054__new-arrivals-2026",
+   "sku": "W6054",
+   "name": {
+    "en": "W6054 Lingerie Set",
+    "ms": "Set Pakaian Dalam W6054"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "White",
+    "Brown",
+    "Skin Tone",
+    "Black"
+   ],
+   "sizes": [
+    "70B",
+    "75B",
+    "80B",
+    "85B"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 85,
+       "unit": "set"
+      },
+      {
+       "priceCNY": 65,
+       "unit": "pc"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 85,
+     "unit": "set"
+    },
+    {
+     "label": "Up to 60",
+     "priceCNY": 65,
+     "unit": "pc"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 12.75,
+     "unit": "set"
+    },
+    {
+     "label": "Up to 60",
+     "priceUSD": 9.75,
+     "unit": "pc"
+    }
+   ],
+   "retailPriceUSD": 31.87,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W6054_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W6054_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6054_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6054_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6054_04.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
+   "duplicateSku": false
+  },
+  {
+   "id": "w6055__new-arrivals-2026",
+   "sku": "W6055",
+   "name": {
+    "en": "W6055 Lingerie Set",
+    "ms": "Set Pakaian Dalam W6055"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "Apricot",
+    "Red",
+    "Pink",
+    "Black"
+   ],
+   "sizes": [
+    "70A",
+    "70B",
+    "75A",
+    "75B",
+    "75C",
+    "80B",
+    "80C",
+    "85B",
+    "85C"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 110,
+       "unit": "set"
+      },
+      {
+       "priceCNY": 87.5,
+       "unit": "pc"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 110,
+     "unit": "set"
+    },
+    {
+     "label": "Up to 60",
+     "priceCNY": 87.5,
+     "unit": "pc"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 16.5,
+     "unit": "set"
+    },
+    {
+     "label": "Up to 60",
+     "priceUSD": 13.12,
+     "unit": "pc"
+    }
+   ],
+   "retailPriceUSD": 41.24,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W6055_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W6055_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6055_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6055_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W6055_04.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
+   "duplicateSku": false
+  },
+  {
+   "id": "w92330__new-arrivals-2026",
+   "sku": "W92330",
+   "name": {
+    "en": "W92330 Lingerie Set",
+    "ms": "Set Pakaian Dalam W92330"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "White",
+    "Black",
+    "Brown",
+    "Blue"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 100,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 120",
+     "options": [
+      {
+       "priceCNY": 97.5,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 300",
+     "options": [
+      {
+       "priceCNY": 95,
+       "unit": "set"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 100,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceCNY": 97.5,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceCNY": 95,
+     "unit": "set"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 15,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceUSD": 14.62,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceUSD": 14.25,
+     "unit": "set"
+    }
+   ],
+   "retailPriceUSD": 37.49,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W92330_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W92330_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W92330_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W92330_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W92330_04.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W92330_05.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
+   "duplicateSku": false
+  },
+  {
+   "id": "w9333__new-arrivals-2026",
+   "sku": "W9333",
+   "name": {
+    "en": "W9333 Lingerie Set",
+    "ms": "Set Pakaian Dalam W9333"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "Black Skin",
+    "White",
+    "Green"
+   ],
+   "sizes": [
+    "70B",
+    "70C",
+    "70D",
+    "75B",
+    "75C",
+    "75D",
+    "80B",
+    "80C",
+    "80D",
+    "85B",
+    "85C",
+    "85D"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 117.5,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 120",
+     "options": [
+      {
+       "priceCNY": 115,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 300",
+     "options": [
+      {
+       "priceCNY": 112.5,
+       "unit": "set"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 117.5,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceCNY": 115,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceCNY": 112.5,
+     "unit": "set"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 17.62,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceUSD": 17.25,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceUSD": 16.87,
+     "unit": "set"
+    }
+   ],
+   "retailPriceUSD": 44.05,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W9333_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W9333_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9333_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9333_03.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
+   "duplicateSku": false
+  },
+  {
+   "id": "w9337__new-arrivals-2026",
+   "sku": "W9337",
+   "name": {
+    "en": "W9337 Lingerie Set",
+    "ms": "Set Pakaian Dalam W9337"
+   },
+   "collection": "New Arrivals 2026",
+   "productType": "SET",
+   "unit": "set",
+   "colors": [
+    "Black Skin",
+    "White",
+    "Green"
+   ],
+   "sizes": [
+    "70B",
+    "70C",
+    "70D",
+    "75B",
+    "75C",
+    "75D",
+    "80B",
+    "80C",
+    "80D",
+    "85B",
+    "85C",
+    "85D"
+   ],
+   "additionalColorCount": 0,
+   "packingNotes": [],
+   "priceBands": [
+    {
+     "label": "UP TO 60",
+     "options": [
+      {
+       "priceCNY": 117.5,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 120",
+     "options": [
+      {
+       "priceCNY": 115,
+       "unit": "set"
+      }
+     ]
+    },
+    {
+     "label": "OVER 300",
+     "options": [
+      {
+       "priceCNY": 112.5,
+       "unit": "set"
+      }
+     ]
+    }
+   ],
+   "wholesaleTiersCNY": [
+    {
+     "label": "Up to 60",
+     "priceCNY": 117.5,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceCNY": 115,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceCNY": 112.5,
+     "unit": "set"
+    }
+   ],
+   "wholesaleTiersUSD": [
+    {
+     "label": "Up to 60",
+     "priceUSD": 17.62,
+     "unit": "set"
+    },
+    {
+     "label": "Over 120",
+     "priceUSD": 17.25,
+     "unit": "set"
+    },
+    {
+     "label": "Over 300",
+     "priceUSD": 16.87,
+     "unit": "set"
+    }
+   ],
+   "retailPriceUSD": 44.05,
+   "image": "images/2026-Autumn-Winter-New-Arrivals/W9337_01.png",
+   "gallery": [
+    "images/2026-Autumn-Winter-New-Arrivals/W9337_01.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9337_02.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9337_03.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9337_04.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9337_05.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9337_06.png",
+    "images/2026-Autumn-Winter-New-Arrivals/W9337_07.png"
+   ],
+   "imageStatus": "matched-by-sku",
+   "status": "draft",
+   "availability": "confirm-with-supplier",
+   "sourceCatalog": "2026 Autumn-Winter New Arrivals",
    "duplicateSku": false
   }
  ],
