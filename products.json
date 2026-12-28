@@ -34628,7 +34628,7 @@
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 20.25,
+      "retailPriceUSD": 50.61,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W5626_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W5626_01.png",
@@ -34642,8 +34642,7 @@
       "availability": "confirm-with-supplier",
       "sourcePage": 9,
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w5629__new-arrivals-2026__p10__31",
@@ -66106,7 +66105,7 @@
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 20.25,
+      "retailPriceUSD": 50.61,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W5639_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W5639_01.png",
@@ -66119,8 +66118,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w5667__new-arrivals-2026",
@@ -66209,7 +66207,7 @@
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 21.37,
+      "retailPriceUSD": 53.43,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W5667_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W5667_01.png",
@@ -66221,8 +66219,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w6053__new-arrivals-2026",
@@ -66286,7 +66283,7 @@
           "unit": "pc"
         }
       ],
-      "retailPriceUSD": 13.5,
+      "retailPriceUSD": 33.74,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W6053_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W6053_01.png",
@@ -66300,8 +66297,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w6054__new-arrivals-2026",
@@ -66366,7 +66362,7 @@
           "unit": "pc"
         }
       ],
-      "retailPriceUSD": 12.75,
+      "retailPriceUSD": 31.87,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W6054_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W6054_01.png",
@@ -66378,8 +66374,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w6055__new-arrivals-2026",
@@ -66449,7 +66444,7 @@
           "unit": "pc"
         }
       ],
-      "retailPriceUSD": 16.5,
+      "retailPriceUSD": 41.24,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W6055_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W6055_01.png",
@@ -66461,8 +66456,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w92330__new-arrivals-2026",
@@ -66551,7 +66545,7 @@
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 15,
+      "retailPriceUSD": 37.49,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W92330_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W92330_01.png",
@@ -66564,8 +66558,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w9333__new-arrivals-2026",
@@ -66661,7 +66654,7 @@
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 17.62,
+      "retailPriceUSD": 44.05,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W9333_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W9333_01.png",
@@ -66672,8 +66665,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     },
     {
       "id": "w9337__new-arrivals-2026",
@@ -66769,7 +66761,7 @@
           "unit": "set"
         }
       ],
-      "retailPriceUSD": 17.62,
+      "retailPriceUSD": 44.05,
       "image": "images/2026-Autumn-Winter-New-Arrivals/W9337_01.png",
       "gallery": [
         "images/2026-Autumn-Winter-New-Arrivals/W9337_01.png",
@@ -66784,8 +66776,7 @@
       "status": "published",
       "availability": "confirm-with-supplier",
       "sourceCatalog": "2026 Autumn-Winter New Arrivals",
-      "duplicateSku": false,
-      "retailPricingOverride": "catalog-price-no-2.5x"
+      "duplicateSku": false
     }
   ],
   "imageMappingAudit": {
