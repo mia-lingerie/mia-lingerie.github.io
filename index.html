@@ -173,7 +173,17 @@ const FOLDERS=[
  {id:"04_Bodysuit",title:"04 · BODYSUIT",desc:"Bodysuit collection"},
  {id:"05_Panties",title:"05 · PANTIES",desc:"Panties collection"}
 ];
-const PAGE_SIZE=24;let products=[],allProducts=[],imageIndex={},activeFolder="ALL",page=1;
+const DAILY_ROTATION_START_UTC="2026-12-28";
+let dailyAutoMode=true;
+function dailyFolderForToday(){
+ const now=new Date();
+ const today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+ const start=Date.UTC(2026,11,28);
+ const days=Math.floor((today-start)/86400000);
+ const index=((days%FOLDERS.length)+FOLDERS.length)%FOLDERS.length;
+ return FOLDERS[index].id;
+}
+const PAGE_SIZE=24;let products=[],allProducts=[],imageIndex={},activeFolder=dailyFolderForToday(),page=1;
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dedupeCatalog(list){
@@ -210,12 +220,18 @@ function render(){
  $("pagination").innerHTML=pages>1?'<button data-page="prev" '+(page===1?'disabled':'')+'>PREVIOUS</button>'+Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-page)<=1).map(n=>'<button data-page="'+n+'" class="'+(page===n?'active':'')+'">'+n+'</button>').join("")+'<button data-page="next" '+(page===pages?'disabled':'')+'>NEXT</button>':'';
  renderCategories();
 }
-$("categoriesGrid").addEventListener("click",e=>{const b=e.target.closest("[data-folder]");if(!b)return;activeFolder=b.dataset.folder;page=1;render();$("catalog").scrollIntoView({behavior:"smooth"});});
+$("categoriesGrid").addEventListener("click",e=>{const b=e.target.closest("[data-folder]");if(!b)return;dailyAutoMode=false;activeFolder=b.dataset.folder;page=1;render();$("catalog").scrollIntoView({behavior:"smooth"});});
 $("productGrid").addEventListener("error",e=>{if(e.target.tagName==="IMG"){const d=document.createElement("div");d.className="placeholder";d.textContent="MIA GLOBAL SELECT";e.target.replaceWith(d);}},true);
 $("pagination").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(!b)return;const max=Math.max(1,Math.ceil(filtered().length/PAGE_SIZE));page=b.dataset.page==="prev"?Math.max(1,page-1):b.dataset.page==="next"?Math.min(max,page+1):Number(b.dataset.page);render();$("catalog").scrollIntoView({behavior:"smooth"});});
 $("search").addEventListener("input",()=>{page=1;render();});
-async function init(){try{const cacheTag="20261209-card-align";const [a,b]=await Promise.all([fetch("products.json?v="+cacheTag,{cache:"no-store"}),fetch("image-index.json?v="+cacheTag,{cache:"no-store"})]);if(!a.ok)throw Error("products.json could not be loaded");const db=await a.json();allProducts=(db.products||[]).filter(p=>String(p.status||"published").toLowerCase()!=="draft");if(b.ok){const ix=await b.json();imageIndex=ix.products||{};}products=dedupeCatalog(allProducts);render();}catch(e){$("count").textContent="Catalogue could not load";$("productGrid").innerHTML='<div class="empty" style="grid-column:1/-1">Please refresh the page. '+esc(e.message)+'</div>';}}
-$("year").textContent=new Date().getFullYear();init();
+async function init(){try{const cacheTag="20261228-daily-collection-rotation-v1";const [a,b]=await Promise.all([fetch("products.json?v="+cacheTag,{cache:"no-store"}),fetch("image-index.json?v="+cacheTag,{cache:"no-store"})]);if(!a.ok)throw Error("products.json could not be loaded");const db=await a.json();allProducts=(db.products||[]).filter(p=>String(p.status||"published").toLowerCase()!=="draft");if(b.ok){const ix=await b.json();imageIndex=ix.products||{};}products=dedupeCatalog(allProducts);render();}catch(e){$("count").textContent="Catalogue could not load";$("productGrid").innerHTML='<div class="empty" style="grid-column:1/-1">Please refresh the page. '+esc(e.message)+'</div>';}}
+$("year").textContent=new Date().getFullYear();
+init();
+setInterval(()=>{
+ if(!dailyAutoMode)return;
+ const next=dailyFolderForToday();
+ if(next!==activeFolder){activeFolder=next;page=1;render();}
+},60000);
 /* ===== 机器人配置 =====
    关键词不区分大小写；中英文关键词都列在 keys 里。命中任一关键词即回复对应话术。
    回复按顺序匹配，越具体的放前面。 */
