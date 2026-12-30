@@ -115,9 +115,25 @@ footer{background:#211d19;color:#ddd;text-align:center;padding:35px 15px}footer 
 .bunny-bow{position:absolute;top:181px;width:42px;height:18px;background:#b69a70;clip-path:polygon(0 0,50% 35%,100% 0,85% 100%,50% 65%,15% 100%)}
 .bunny-body{position:absolute;bottom:0;width:150px;height:94px;border:2px solid #d6bd93;border-radius:65px 65px 24px 24px;background:linear-gradient(110deg,#171310,#514438 52%,#171310)}
 .bunny-label{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#e8d6b7;font-size:9px;letter-spacing:2px;white-space:nowrap}
+/* Walking-cycle prototype: remains confined to the hero stage */
+.bunny-placeholder{animation:miaBunnyWalkPath 8s ease-in-out infinite;will-change:transform}
+.bunny-head{transform-origin:50% 88%;animation:miaBunnyHeadBob .72s ease-in-out infinite alternate}
+.bunny-ears{animation:miaBunnyEarSway .72s ease-in-out infinite alternate}
+.bunny-body{transform-origin:50% 8%;animation:miaBunnyTorso .72s ease-in-out infinite alternate}
+.bunny-body:before,.bunny-body:after{content:"";position:absolute;top:78px;width:31px;height:42px;border:2px solid #d6bd93;border-top:0;border-radius:0 0 16px 16px;background:linear-gradient(90deg,#171310,#514438 55%,#171310);transform-origin:50% 0}
+.bunny-body:before{left:34px;animation:miaBunnyStepLeft .72s ease-in-out infinite}
+.bunny-body:after{right:34px;animation:miaBunnyStepRight .72s ease-in-out infinite}
+@keyframes miaBunnyWalkPath{0%,100%{transform:translateX(-38px)}50%{transform:translateX(38px)}}
+@keyframes miaBunnyHeadBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
+@keyframes miaBunnyEarSway{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg)}}
+@keyframes miaBunnyTorso{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes miaBunnyStepLeft{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes miaBunnyStepRight{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){.bunny-placeholder,.bunny-head,.bunny-ears,.bunny-body,.bunny-body:before,.bunny-body:after{animation:none!important}}
+
 .bunny-caption{position:absolute;bottom:0;right:0;color:#d6bd93;font-size:9px;letter-spacing:2px;text-transform:uppercase}
 @keyframes miaBunnyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@media(max-width:700px){.hero{padding:42px 6% 30px}.hero-inner{grid-template-columns:1fr;gap:8px}.hero-copy{text-align:center}.hero h1,.hero p{margin-left:auto;margin-right:auto}.bunny-stage{min-height:250px}.bunny-placeholder{transform:scale(.82);transform-origin:center bottom}.bunny-caption{right:50%;transform:translateX(50%)}}
+@media(max-width:700px){.hero{padding:42px 6% 30px}.hero-inner{grid-template-columns:1fr;gap:8px}.hero-copy{text-align:center}.hero h1,.hero p{margin-left:auto;margin-right:auto}.bunny-stage{min-height:250px}.bunny-placeholder{animation-name:miaBunnyWalkPathMobile;transform-origin:center bottom}@keyframes miaBunnyWalkPathMobile{0%,100%{transform:translateX(-22px) scale(.82)}50%{transform:translateX(22px) scale(.82)}}.bunny-caption{right:50%;transform:translateX(50%)}}
 
 </style>
   <link rel="stylesheet" href="assets/holiday-atmosphere.css?v=20261224-5">
