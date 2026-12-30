@@ -98,6 +98,27 @@ footer{background:#211d19;color:#ddd;text-align:center;padding:35px 15px}footer 
 .lead-hp{position:absolute!important;left:-9999px!important}
 @media(max-width:600px){.lead-form{grid-template-columns:1fr}.lead-form .wide,.lead-submit,.lead-status{grid-column:1}}
 
+
+/* MIA AI Bunny hero layout — isolated preview branch */
+.hero{padding:56px 5%;min-height:430px;overflow:hidden}
+.hero-inner{max-width:1300px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:center;gap:28px}
+.hero-copy{position:relative;z-index:1}
+.hero h1{max-width:700px}
+.bunny-stage{position:relative;min-height:330px;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate}
+.bunny-stage:before{content:"";position:absolute;width:min(82%,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#b69a7040 0%,#b69a7012 48%,transparent 72%);z-index:-1}
+.bunny-placeholder{position:relative;width:210px;height:270px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;filter:drop-shadow(0 18px 24px #0005);animation:miaBunnyFloat 3.8s ease-in-out infinite}
+.bunny-ears{position:absolute;top:0;left:50%;width:112px;height:112px;transform:translateX(-50%)}
+.bunny-ears:before,.bunny-ears:after{content:"";position:absolute;top:0;width:34px;height:112px;border:2px solid #d6bd93;border-radius:55% 55% 42% 42%;background:linear-gradient(90deg,#171310,#514438 50%,#171310);transform:rotate(-13deg)}
+.bunny-ears:after{right:8px;transform:rotate(13deg)}
+.bunny-head{position:absolute;top:84px;width:112px;height:112px;border:2px solid #d6bd93;border-radius:48% 48% 46% 46%;background:radial-gradient(circle at 50% 34%,#79634e,#211d19 68%);box-shadow:inset 0 0 0 7px #ffffff08}
+.bunny-head:before{content:"";position:absolute;top:58px;left:50%;width:7px;height:5px;border-radius:50%;background:#e8d6b7;box-shadow:-25px -8px 0 -1px #e8d6b7,25px -8px 0 -1px #e8d6b7;transform:translateX(-50%)}
+.bunny-bow{position:absolute;top:181px;width:42px;height:18px;background:#b69a70;clip-path:polygon(0 0,50% 35%,100% 0,85% 100%,50% 65%,15% 100%)}
+.bunny-body{position:absolute;bottom:0;width:150px;height:94px;border:2px solid #d6bd93;border-radius:65px 65px 24px 24px;background:linear-gradient(110deg,#171310,#514438 52%,#171310)}
+.bunny-label{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#e8d6b7;font-size:9px;letter-spacing:2px;white-space:nowrap}
+.bunny-caption{position:absolute;bottom:0;right:0;color:#d6bd93;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+@keyframes miaBunnyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:700px){.hero{padding:42px 6% 30px}.hero-inner{grid-template-columns:1fr;gap:8px}.hero-copy{text-align:center}.hero h1,.hero p{margin-left:auto;margin-right:auto}.bunny-stage{min-height:250px}.bunny-placeholder{transform:scale(.82);transform-origin:center bottom}.bunny-caption{right:50%;transform:translateX(50%)}}
+
 </style>
   <link rel="stylesheet" href="assets/holiday-atmosphere.css?v=20261224-5">
 </head>
@@ -131,7 +152,7 @@ height="0" width="0" style="display:none;visibility:hidden">
 <a class="logo" href="index.html">MIA GLOBAL SELECT<small>米娅环球精选 · GLOBAL COLLECTION</small></a>
 <nav class="navlinks"><a href="index.html">HOME</a><a href="#categories">COLLECTIONS</a><a href="c-new-arrivals-2026.html">NEW ARRIVALS</a><a href="#catalog">PRODUCTS</a><a href="all-products.html">ALL PRODUCTS</a></nav>
 </div></header>
-<section class="hero"><div class="hero-inner"><div class="eyebrow">MIA GLOBAL SELECT · 米娅环球精选 · 2026 COLLECTION</div><h1>Elegance in Every Detail</h1><p>Discover our lingerie collections, explore product photos, compare wholesale tiers and review available colours and sizes. Select a product to view its full details.</p><a class="btn" href="#catalog">EXPLORE PRODUCTS</a></div></section>
+<section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">MIA GLOBAL SELECT · 米娅环球精选 · 2026 COLLECTION</div><h1>Elegance in Every Detail</h1><p>Discover our lingerie collections, explore product photos, compare wholesale tiers and review available colours and sizes. Select a product to view its full details.</p><a class="btn" href="#catalog">EXPLORE PRODUCTS</a></div><div class="bunny-stage" aria-label="MIA virtual bunny ambassador preview"><div class="bunny-placeholder" role="img" aria-label="Decorative placeholder for the MIA bunny character"><div class="bunny-ears"></div><div class="bunny-head"></div><div class="bunny-bow"></div><div class="bunny-body"></div><div class="bunny-label">MIA · GLOBAL SELECT</div></div><div class="bunny-caption">VIRTUAL BRAND AMBASSADOR · PREVIEW</div></div></div></section>
 <main class="wrap">
 <section class="category-area" id="categories"><div class="section-title"><small>FIVE PRODUCT COLLECTIONS</small><h2>Shop by Collection</h2><p>Choose a collection to browse its products and images.</p></div><div class="category-grid" id="categoriesGrid"></div></section>
 <section class="catalog" id="catalog"><div class="section-title"><small>PRODUCT CATALOGUE</small><h2 id="listTitle">All Products</h2><p>Product details, pricing, colours and sizes are available on each product page.</p></div>
