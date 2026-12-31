@@ -108,7 +108,7 @@
         language: (navigator.language || '').slice(0, 20) || null,
         user_agent: ua || null,
         device_type: /mobile|android|iphone|ipad/i.test(ua) ? 'mobile' : 'desktop',
-        browser: /edg\//i.test(ua) ? 'Edge' : /firefox\//i.test(ua) ? 'Firefox' : /chrome\//i.test(ua) ? 'Chrome' : /safari\//i.test(ua) ? 'Safari' : 'Other',
+        browser: (ua || '').toLowerCase().indexOf('edg/') !== -1 ? 'Edge' : (ua || '').toLowerCase().indexOf('firefox/') !== -1 ? 'Firefox' : (ua || '').toLowerCase().indexOf('chrome/') !== -1 ? 'Chrome' : (ua || '').toLowerCase().indexOf('safari/') !== -1 ? 'Safari' : 'Other',
       })
     })
   }
@@ -171,7 +171,7 @@
         country_code: g.cc || null, language: (navigator.language || '').slice(0, 20) || null,
         user_agent: (navigator.userAgent || '').slice(0, 400) || null,
         device_type: /mobile|android|iphone|ipad/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop',
-        browser: /edg\\//i.test(navigator.userAgent || '') ? 'Edge' : /firefox\\//i.test(navigator.userAgent || '') ? 'Firefox' : /chrome\\//i.test(navigator.userAgent || '') ? 'Chrome' : /safari\\//i.test(navigator.userAgent || '') ? 'Safari' : 'Other'
+        browser: (ua || '').toLowerCase().indexOf('edg/') !== -1 ? 'Edge' : (ua || '').toLowerCase().indexOf('firefox/') !== -1 ? 'Firefox' : (ua || '').toLowerCase().indexOf('chrome/') !== -1 ? 'Chrome' : (ua || '').toLowerCase().indexOf('safari/') !== -1 ? 'Safari' : 'Other',
       })
     }, true)
   }
