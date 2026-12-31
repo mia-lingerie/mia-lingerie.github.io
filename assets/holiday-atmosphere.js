@@ -115,10 +115,17 @@
     banner.className="mia-holiday-banner"+(event.id==="new-year-2027"?" mia-new-year-banner":"");
     banner.setAttribute("role","status");
     banner.setAttribute("aria-label","Mia Lingerie holiday celebration");
-    var flag=country==="CN"?"✦":"✧";
+    var flag=(preview==="new-year-2027")?"🏮":(country==="CN"?"✦":"✧");
     banner.innerHTML='<span class="mia-holiday-mark" aria-hidden="true">'+flag+'</span><span class="mia-holiday-copy"><strong></strong><small></small></span><span class="mia-holiday-mark" aria-hidden="true">'+flag+'</span>';
     banner.querySelector("strong").textContent=event.name;
     banner.querySelector("small").textContent=event.subtitle;
+    if(preview==="new-year-2027") {
+      var festive=document.createElement("div");
+      festive.className="mia-new-year-decor";
+      festive.setAttribute("aria-hidden","true");
+      festive.innerHTML='<span class="mia-lantern mia-lantern-left">🏮</span><span class="mia-firework mia-firework-left">🎆</span><span class="mia-lantern mia-lantern-right">🏮</span><span class="mia-firework mia-firework-right">🎇</span>';
+      banner.appendChild(festive);
+    }
     if(event.id==="new-year-2027") {
       var countdown=document.createElement("span");
       countdown.className="mia-new-year-countdown";
@@ -146,7 +153,7 @@
     }
     document.documentElement.setAttribute("data-mia-country",country.toLowerCase());
     makeBanner(event,country);
-    if(!reduceMotion){
+    if(!reduceMotion && preview!=="new-year-2027"){
       var layer=document.createElement("div");
       layer.className="mia-holiday-particles";
       layer.setAttribute("aria-hidden","true");
