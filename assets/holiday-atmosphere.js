@@ -138,6 +138,7 @@
 
   function apply(event,country) {
     if(!event) return;
+    if (preview === "new-year-2027") document.documentElement.classList.add("mia-new-year-preview");
     document.documentElement.setAttribute("data-mia-holiday",event.theme);
     if(event.id==="new-year-2027") {
       var hero=document.querySelector(".hero");
