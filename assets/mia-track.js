@@ -14,9 +14,10 @@
   if (window.__MIA_TRACK__) return
   window.__MIA_TRACK__ = true
 
-  var ENDPOINT = 'https://mia-track-relay.app.workbuddy.host'
-  // 平台网关要求带 sharecode，缺了会返回「链接不完整」
+  var LEGACY_ENDPOINT = 'https://mia-track-relay.app.workbuddy.host'
+  // Historical lead-form relay remains unchanged; page visits now go to MIA AI BUSINESS OS.
   var SHARE = '?sharecode=3BIWPBE6LL'
+  var VISITOR_API = 'https://mia-ai-business-os-test.onrender.com/api/v1/website/track'
 
   var VID = 'mia_vid_v1'
   var GEO = 'mia_geo_v1'
@@ -49,7 +50,8 @@
     try {
       // 发给中转服务（平台数据库不允许跨域直连，必须经过中转）
       // 失败一律静默：统计绝不能影响客人看货
-      return fetch(ENDPOINT + '/' + table + SHARE, {
+      var target = table === 'site_visits' ? VISITOR_API : LEGACY_ENDPOINT + '/' + table + SHARE
+      return fetch(target, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(row),
@@ -84,8 +86,8 @@
 
   /* ---------- 访问记录：每次打开页面一条 ---------- */
   function trackVisit() {
-    var page = location.pathname + location.search
-    if (page.length > 300) page = page.slice(0, 300)
+    var page = location.href
+    if (page.length > 1200) page = page.slice(0, 1200)
     var ref = document.referrer || ''
     // 自己站内跳转不算来源
     if (ref && ref.indexOf(location.hostname) !== -1) ref = ''
@@ -95,14 +97,18 @@
     withGeo(function (g) {
       post('site_visits', {
         visitor_id: visitorId(),
-        page: page,
+        event_type: 'page_view',
+        page_url: page,
+        page_title: (document.title || '').slice(0, 300),
         referrer: ref || null,
         city: g.city || null,
         region: g.region || null,
         country: g.country || null,
         country_code: g.cc || null,
-        lang: (navigator.language || '').slice(0, 20) || null,
-        ua: ua || null,
+        language: (navigator.language || '').slice(0, 20) || null,
+        user_agent: ua || null,
+        device_type: /mobile|android|iphone|ipad/i.test(ua) ? 'mobile' : 'desktop',
+        browser: /edg\//i.test(ua) ? 'Edge' : /firefox\//i.test(ua) ? 'Firefox' : /chrome\//i.test(ua) ? 'Chrome' : /safari\//i.test(ua) ? 'Safari' : 'Other',
       })
     })
   }
@@ -150,8 +156,29 @@
   /* 结算页不再走留资通道：订单由 checkout.html 直接同步到「电商管理」，
      重复写进询盘留资只会让同一笔生意在平台里出现两次。 */
 
+  function trackLinkClicks() {
+    document.addEventListener('click', function (event) {
+      var anchor = event.target && event.target.closest ? event.target.closest('a[href]') : null
+      if (!anchor) return
+      var href = anchor.href || ''
+      if (!/^https?:\\/\\//i.test(href)) return
+      var g = geoCache || {}
+      post('site_visits', {
+        visitor_id: visitorId(), event_type: 'link_click', page_url: location.href.slice(0, 1200),
+        page_title: (document.title || '').slice(0, 300), click_url: href.slice(0, 1200),
+        click_text: (anchor.innerText || anchor.getAttribute('aria-label') || '').trim().slice(0, 240) || null,
+        city: g.city || null, region: g.region || null, country: g.country || null,
+        country_code: g.cc || null, language: (navigator.language || '').slice(0, 20) || null,
+        user_agent: (navigator.userAgent || '').slice(0, 400) || null,
+        device_type: /mobile|android|iphone|ipad/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop',
+        browser: /edg\\//i.test(navigator.userAgent || '') ? 'Edge' : /firefox\\//i.test(navigator.userAgent || '') ? 'Firefox' : /chrome\\//i.test(navigator.userAgent || '') ? 'Chrome' : /safari\\//i.test(navigator.userAgent || '') ? 'Safari' : 'Other'
+      })
+    }, true)
+  }
+
   function boot() {
     trackVisit()
+    trackLinkClicks()
     hookLeadForm()
   }
 
