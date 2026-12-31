@@ -161,7 +161,7 @@
       var anchor = event.target && event.target.closest ? event.target.closest('a[href]') : null
       if (!anchor) return
       var href = anchor.href || ''
-      if (!/^https?:\\/\\//i.test(href)) return
+      if (href.indexOf('http://') !== 0 && href.indexOf('https://') !== 0) return
       var g = geoCache || {}
       post('site_visits', {
         visitor_id: visitorId(), event_type: 'link_click', page_url: location.href.slice(0, 1200),
