@@ -172,3 +172,28 @@ html.mia-new-year-preview .hero p{color:#ffedcf}
 html.mia-new-year-preview .hero .btn{background:linear-gradient(110deg,#ffe8ad,#e5b85e);border-color:#ffe8ad;color:#6e1017;font-weight:bold;box-shadow:0 7px 25px rgba(48,0,5,.32)}
 html.mia-new-year-preview .mia-holiday-particles{opacity:.9;mix-blend-mode:screen;background-image:radial-gradient(3px 3px at 8% 12%,#fff4ce 50%,transparent 100%),radial-gradient(4px 4px at 23% 37%,#ffd778 50%,transparent 100%),radial-gradient(3px 3px at 48% 8%,#fff8e8 50%,transparent 100%),radial-gradient(4px 4px at 67% 29%,#ffcf70 50%,transparent 100%),radial-gradient(3px 3px at 86% 17%,#fff0c5 50%,transparent 100%),radial-gradient(4px 4px at 94% 62%,#ffd778 50%,transparent 100%)}
 @media(max-width:700px){html.mia-new-year-preview .mia-new-year-banner{min-height:92px;padding:12px 6px}html.mia-new-year-preview .mia-new-year-banner:before,html.mia-new-year-preview .mia-new-year-banner:after{font-size:12px;letter-spacing:1px}html.mia-new-year-preview .mia-new-year-banner .mia-holiday-copy strong{font-size:21px;letter-spacing:1px}html.mia-new-year-preview .hero:before{right:2%;font-size:112px}html.mia-new-year-preview .hero:after{right:3%;top:8%;font-size:26px;letter-spacing:3px}}
+
+/* Festive preview: lanterns, fireworks and confetti; explicitly no snow */
+html.mia-new-year-preview .mia-new-year-banner{position:relative;isolation:isolate;overflow:hidden;padding-left:90px;padding-right:90px;background:radial-gradient(ellipse at 50% 0%,rgba(255,221,137,.32),transparent 55%),linear-gradient(105deg,#780815 0%,#c21f2b 48%,#780815 100%)}
+html.mia-new-year-preview .mia-new-year-banner:before,html.mia-new-year-preview .mia-new-year-banner:after{content:"✦  ✧  ✦";color:#ffe6a6;letter-spacing:12px;font-size:20px;z-index:1}
+html.mia-new-year-preview .mia-new-year-banner .mia-holiday-mark{font-size:38px;color:#ffe0a0;text-shadow:0 0 14px rgba(255,214,112,.8);z-index:2}
+html.mia-new-year-preview .mia-new-year-decor{position:absolute;inset:0;z-index:0;pointer-events:none}
+html.mia-new-year-preview .mia-lantern{position:absolute;top:-4px;font-size:44px;line-height:1;filter:drop-shadow(0 5px 10px rgba(35,0,0,.4));animation:miaLanternSway 3.5s ease-in-out infinite;transform-origin:top center}
+html.mia-new-year-preview .mia-lantern-left{left:8%;}.mia-new-year-preview .mia-lantern-right{right:8%;animation-delay:-1.7s}
+html.mia-new-year-preview .mia-firework{position:absolute;top:17px;font-size:31px;filter:drop-shadow(0 0 12px rgba(255,221,140,.75));animation:miaFireworkPulse 1.8s ease-in-out infinite}
+html.mia-new-year-preview .mia-firework-left{left:24%;}.mia-new-year-preview .mia-firework-right{right:24%;animation-delay:-.9s}
+html.mia-new-year-preview .hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 8%,rgba(255,202,91,.25),transparent 35%),radial-gradient(ellipse at 80% 25%,rgba(255,221,151,.3),transparent 23%),linear-gradient(112deg,#650914 0%,#a91422 48%,#6e0a17 100%)}
+html.mia-new-year-preview .hero:before{content:"2027";right:6%;color:rgba(255,225,164,.2);font-weight:bold}
+html.mia-new-year-preview .hero:after{content:"🎆  ✨  🏮  ✨  🎇";position:absolute;right:7%;top:9%;font-size:clamp(25px,4vw,48px);letter-spacing:7px;filter:drop-shadow(0 0 12px rgba(255,222,146,.7));animation:miaFireworkPulse 2s ease-in-out infinite}
+html.mia-new-year-preview .mia-holiday-particles{display:none!important;background:none!important;animation:none!important}
+@keyframes miaLanternSway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(5px)}}
+@keyframes miaFireworkPulse{0%,100%{opacity:.72;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@media(max-width:700px){
+ html.mia-new-year-preview .mia-new-year-banner{padding-left:48px;padding-right:48px}
+ html.mia-new-year-preview .mia-new-year-banner .mia-holiday-mark{font-size:25px}
+ html.mia-new-year-preview .mia-lantern{font-size:29px}
+ html.mia-new-year-preview .mia-firework{font-size:19px;top:12px}
+ html.mia-new-year-preview .mia-firework-left{left:17%}.mia-new-year-preview .mia-firework-right{right:17%}
+ html.mia-new-year-preview .hero:after{right:2%;top:7%;font-size:23px;letter-spacing:2px}
+}
+@media(prefers-reduced-motion:reduce){html.mia-new-year-preview .mia-lantern,html.mia-new-year-preview .mia-firework,html.mia-new-year-preview .hero:after{animation:none}}
