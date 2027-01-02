@@ -56,8 +56,8 @@
 
   function post(table, row) {
     try {
-      // 发给中转服务（平台数据库不允许跨域直连，必须经过中转）
-      // 失败一律静默：统计绝不能影响客人看货
+      // 通过 Render 后端接收；Supabase 服务密钥只保存在服务器端。
+      // 失败一律静默：统计和留资同步不能阻塞客人看货
       var target = table === 'site_visits' ? VISITOR_API : LEAD_API
       return fetch(target, {
         method: 'POST',
