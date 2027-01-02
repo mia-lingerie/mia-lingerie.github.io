@@ -126,18 +126,6 @@
       festive.innerHTML='<span class="mia-lantern mia-lantern-left">🏮</span><span class="mia-firework mia-firework-left">🎆</span><span class="mia-lantern mia-lantern-right">🏮</span><span class="mia-firework mia-firework-right">🎇</span>';
       banner.appendChild(festive);
     }
-    if(event.id==="new-year-2027") {
-      var countdown=document.createElement("span");
-      countdown.className="mia-new-year-countdown";
-      banner.querySelector(".mia-holiday-copy").appendChild(countdown);
-      function updateCountdown(){
-        var target=Date.parse("2027-01-04T00:00:00+08:00"), remaining=target-Date.now();
-        if(remaining<=0){countdown.textContent="WELCOME TO 2027 · 欢迎来到2027";return;}
-        var total=Math.floor(remaining/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
-        countdown.textContent="2027 COUNTDOWN · "+String(days).padStart(2,"0")+" : "+String(hours).padStart(2,"0")+" : "+String(minutes).padStart(2,"0")+" : "+String(seconds).padStart(2,"0");
-      }
-      updateCountdown(); window.setInterval(updateCountdown,1000);
-    }
     var member=document.getElementById("miaMemberBar");
     if(member && member.parentNode===document.body) member.insertAdjacentElement("afterend",banner);
     else document.body.insertBefore(banner,document.body.firstChild);
@@ -147,10 +135,7 @@
     if(!event) return;
     if (preview === "new-year-2027") document.documentElement.classList.add("mia-new-year-preview");
     document.documentElement.setAttribute("data-mia-holiday",event.theme);
-    if(event.id==="new-year-2027") {
-      var hero=document.querySelector(".hero");
-      if(hero){var eyebrow=hero.querySelector(".eyebrow"),heading=hero.querySelector("h1"),copy=hero.querySelector("p");if(eyebrow)eyebrow.textContent="MIA GLOBAL SELECT · 米娅环球精选 · WELCOME 2027";if(heading)heading.textContent="A New Year of Elegance";if(copy)copy.textContent="Happy New Year 2027. May the year ahead bring new opportunities, lasting partnerships and beautiful beginnings. 新年快乐，愿新的一年合作共赢、万事顺意。";}
-    }
+    /* Keep the homepage hero's original template and copy during the countdown campaign. */
     document.documentElement.setAttribute("data-mia-country",country.toLowerCase());
     makeBanner(event,country);
     if(event.id==="new-year-2027") {
