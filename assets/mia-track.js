@@ -14,10 +14,8 @@
   if (window.__MIA_TRACK__) return
   window.__MIA_TRACK__ = true
 
-  var LEGACY_ENDPOINT = 'https://mia-track-relay.app.workbuddy.host'
-  // Historical lead-form relay remains unchanged; page visits now go to MIA AI BUSINESS OS.
-  var SHARE = '?sharecode=3BIWPBE6LL'
   var VISITOR_API = 'https://mia-ai-business-os-test.onrender.com/api/v1/website/track'
+  var LEAD_API = 'https://mia-ai-business-os-test.onrender.com/api/v1/website/leads'
 
   var VID = 'mia_vid_v1'
   var GEO = 'mia_geo_v1'
@@ -30,6 +28,16 @@
 
   function ls(k) { try { return localStorage.getItem(k) } catch (e) { return null } }
   function lsSet(k, v) { try { localStorage.setItem(k, v) } catch (e) {} }
+
+  function submissionId() {
+    try {
+      if (crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+    } catch (e) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0
+      return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16)
+    })
+  }
 
   function visitorId() {
     var v = ls(VID)
@@ -48,9 +56,9 @@
 
   function post(table, row) {
     try {
-      // 发给中转服务（平台数据库不允许跨域直连，必须经过中转）
-      // 失败一律静默：统计绝不能影响客人看货
-      var target = table === 'site_visits' ? VISITOR_API : LEGACY_ENDPOINT + '/' + table + SHARE
+      // 通过 Render 后端接收；Supabase 服务密钥只保存在服务器端。
+      // 失败一律静默：统计和留资同步不能阻塞客人看货
+      var target = table === 'site_visits' ? VISITOR_API : LEAD_API
       return fetch(target, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -134,6 +142,7 @@
       if (!val(form, 'phone') && !val(form, 'whatsapp') && !val(form, 'email')) return
 
       var row = {
+        submission_id: submissionId(),
         name: val(form, 'name') || null,
         country: val(form, 'country') || null,
         phone: val(form, 'phone') || null,
