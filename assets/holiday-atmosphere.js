@@ -184,6 +184,22 @@
     window.dispatchEvent(new CustomEvent("mia:holiday-theme",{detail:{country:country,event:event}}));
   }
 
+  function restoreOriginalHomepage() {
+    var hero=document.querySelector(".mia-new-year-hero");
+    if(hero) {
+      hero.className="hero";
+      hero.removeAttribute("aria-label");
+      hero.innerHTML='<div class="hero-inner"><div class="eyebrow">MIA GLOBAL SELECT · 米娅环球精选 · 2026 COLLECTION</div><h1>Elegance in Every Detail</h1><p>Discover our lingerie collections, explore product photos, compare wholesale tiers and review available colours and sizes. Select a product to view its full details.</p><a class="btn" href="#catalog">EXPLORE PRODUCTS</a></div>';
+    }
+    var banner=document.querySelector(".mia-new-year-banner");
+    if(banner) banner.remove();
+    var particles=document.querySelector(".mia-holiday-particles");
+    if(particles) particles.remove();
+    document.documentElement.removeAttribute("data-mia-holiday");
+    document.documentElement.removeAttribute("data-mia-country");
+    document.documentElement.classList.remove("mia-new-year-preview");
+  }
+
   var country=detectCountry(), now=new Date(), event=null;
   if(preview) {
     var previewCountry=params.get("mia-holiday-country");
@@ -202,9 +218,21 @@
       event={id:"new-year-2027",start:"2026-12-31",end:"2027-01-03",name:"HAPPY NEW YEAR 2027",subtitle:"新年快乐 · A NEW YEAR, A NEW BEGINNING",theme:"new-year",lead:0};
     }
   }
+  var homepageResetAt=Date.parse("2027-01-04T00:00:00+08:00");
+  if(Date.now()>=homepageResetAt && event && (event.id==="new-year" || event.id==="new-year-2027")) event=null;
   if(event) {
-    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){apply(event,country);},{once:true});
-    else apply(event,country);
+    var runCampaign=function(){
+      if(Date.now()>=homepageResetAt) restoreOriginalHomepage();
+      apply(event,country);
+      if(event.id==="new-year-2027") {
+        window.setTimeout(restoreOriginalHomepage,Math.max(0,homepageResetAt-Date.now()));
+      }
+    };
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",runCampaign,{once:true});
+    else runCampaign();
+  } else if(Date.now()>=homepageResetAt) {
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",restoreOriginalHomepage,{once:true});
+    else restoreOriginalHomepage();
   }
   window.MIA_HOLIDAY_ATMOSPHERE={country:country,event:event?event.id:null,preview:!!preview,version:"1.0.0"};
 })();
