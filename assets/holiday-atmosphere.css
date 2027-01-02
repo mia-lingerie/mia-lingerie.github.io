@@ -198,15 +198,15 @@ html.mia-new-year-preview .mia-holiday-particles{display:none!important;backgrou
 }
 @media(prefers-reduced-motion:reduce){html.mia-new-year-preview .mia-lantern,html.mia-new-year-preview .mia-firework,html.mia-new-year-preview .hero:after{animation:none}}
 
-/* Single live countdown: opaque plaque-coloured mask hides the digits baked into the artwork. */
+/* Put the ONLY live values on the original lower digit row of the plaque. */
 .mia-new-year-hero{position:relative}
 .mia-new-year-hero .mia-hero-countdown{
   position:absolute;z-index:4;
-  left:14%;top:55%;width:70%;height:18%;
+  left:10%;top:64%;width:80%;height:17%;
   box-sizing:border-box;
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   align-items:center;justify-items:center;
-  padding:0 1%;margin:0;
+  padding:0;margin:0;
   background:linear-gradient(180deg,#980000 0%,#900000 52%,#970000 100%);
   color:#ffe5a4;
   font-family:Georgia,"Times New Roman",serif;
@@ -224,8 +224,8 @@ html.mia-new-year-preview .mia-holiday-particles{display:none!important;backgrou
 }
 @media(max-width:650px){
   .mia-new-year-hero .mia-hero-countdown{
-    left:13%;top:55%;width:72%;height:18%;
-    font-size:clamp(19px,5.6vw,34px);padding:0 .5%;
+    left:10%;top:64%;width:80%;height:17%;
+    font-size:clamp(19px,5.6vw,34px);padding:0;
   }
   .mia-new-year-hero .mia-hero-countdown span:not(:last-child)::after{margin-left:.18em}
 }
