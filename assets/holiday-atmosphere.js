@@ -170,6 +170,15 @@
   }
 
   function restoreOriginalHomepage() {
+    var timer=document.querySelector(".mia-hero-countdown");
+    if(timer) timer.remove();
+    var banner=document.querySelector(".mia-new-year-banner, .mia-holiday-banner");
+    if(banner) banner.remove();
+    var particles=document.querySelector(".mia-holiday-particles");
+    if(particles) particles.remove();
+    document.documentElement.removeAttribute("data-mia-holiday");
+    document.documentElement.removeAttribute("data-mia-country");
+    document.documentElement.classList.remove("mia-new-year-preview");
     var hero=document.querySelector(".mia-new-year-hero");
     if(hero) {
       hero.className="hero";
@@ -203,6 +212,8 @@
       event={id:"new-year-2027",start:"2026-12-31",end:"2027-01-03",name:"HAPPY NEW YEAR 2027",subtitle:"新年快乐 · A NEW YEAR, A NEW BEGINNING",theme:"new-year",lead:0};
     }
   }
+  /* User requested the countdown campaign be cancelled immediately. */
+  if(event && (event.id==="new-year" || event.id==="new-year-2027")) event=null;
   var homepageResetAt=Date.parse("2027-01-04T00:00:00+08:00");
   if(Date.now()>=homepageResetAt && event && (event.id==="new-year" || event.id==="new-year-2027")) event=null;
   if(event) {
@@ -215,7 +226,7 @@
     };
     if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",runCampaign,{once:true});
     else runCampaign();
-  } else if(Date.now()>=homepageResetAt) {
+  } else {
     if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",restoreOriginalHomepage,{once:true});
     else restoreOriginalHomepage();
   }
