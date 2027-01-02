@@ -131,7 +131,7 @@
       countdown.className="mia-new-year-countdown";
       banner.querySelector(".mia-holiday-copy").appendChild(countdown);
       function updateCountdown(){
-        var target=Date.parse("2027-01-01T00:00:00+08:00"), remaining=target-Date.now();
+        var target=Date.parse("2027-01-04T00:00:00+08:00"), remaining=target-Date.now();
         if(remaining<=0){countdown.textContent="WELCOME TO 2027 · 欢迎来到2027";return;}
         var total=Math.floor(remaining/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
         countdown.textContent="2027 COUNTDOWN · "+String(days).padStart(2,"0")+" : "+String(hours).padStart(2,"0")+" : "+String(minutes).padStart(2,"0")+" : "+String(seconds).padStart(2,"0");
@@ -153,6 +153,28 @@
     }
     document.documentElement.setAttribute("data-mia-country",country.toLowerCase());
     makeBanner(event,country);
+    if(event.id==="new-year-2027") {
+      var hero=document.querySelector(".mia-new-year-hero");
+      if(hero && !hero.querySelector(".mia-hero-countdown")) {
+        var timer=document.createElement("div");
+        timer.className="mia-hero-countdown";
+        timer.setAttribute("role","timer");
+        timer.setAttribute("aria-label","Countdown to January 4, 2027 at midnight Beijing time");
+        timer.innerHTML='<span class="mia-time-days">00</span><span class="mia-time-hours">00</span><span class="mia-time-minutes">00</span><span class="mia-time-seconds">00</span>';
+        hero.appendChild(timer);
+        function updateHeroCountdown() {
+          var remaining=Date.parse("2027-01-04T00:00:00+08:00")-Date.now();
+          if(remaining<=0) { timer.remove(); return; }
+          var total=Math.floor(remaining/1000);
+          timer.querySelector(".mia-time-days").textContent=String(Math.floor(total/86400)).padStart(2,"0");
+          timer.querySelector(".mia-time-hours").textContent=String(Math.floor((total%86400)/3600)).padStart(2,"0");
+          timer.querySelector(".mia-time-minutes").textContent=String(Math.floor((total%3600)/60)).padStart(2,"0");
+          timer.querySelector(".mia-time-seconds").textContent=String(total%60).padStart(2,"0");
+        }
+        updateHeroCountdown();
+        window.setInterval(updateHeroCountdown,1000);
+      }
+    }
     if(!reduceMotion && preview!=="new-year-2027"){
       var layer=document.createElement("div");
       layer.className="mia-holiday-particles";
@@ -175,6 +197,7 @@
     /* Global New Year campaign: Beijing time, 31 Dec 2026 18:00 through 4 Jan 2027 00:00. */
     var campaignStart=Date.parse("2026-12-31T18:00:00+08:00");
     var campaignEnd=Date.parse("2027-01-04T00:00:00+08:00");
+    if(Date.now()>=campaignEnd && event && (event.id==="new-year" || event.id==="new-year-2027")) event=null;
     if(Date.now()>=campaignStart && Date.now()<campaignEnd) {
       event={id:"new-year-2027",start:"2026-12-31",end:"2027-01-03",name:"HAPPY NEW YEAR 2027",subtitle:"新年快乐 · A NEW YEAR, A NEW BEGINNING",theme:"new-year",lead:0};
     }
